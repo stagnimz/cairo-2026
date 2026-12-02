@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il Cairo 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  /* Layout: una colonna di lettura, menu fisso in alto; lapislazzuli come accento, ocra per gli orari */
+  :root { --bg: #f4f5f7; --fg: #1a1e26; --muted: #5d6573; --line: #dde1e8; --accent: #23508e;
+          --time: #94661a; --nav: #e8ecf2; --note: #fbf4e4; --note-line: #c9973a; --del: #8d939e;
+          --display: 'Marcellus', 'Trajan Pro', Georgia, serif;
+          --body: 'Source Sans 3', -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #10141b; --fg: #e5e8ee; --muted: #9aa3b2; --line: #2a313d;
+          --accent: #93b5ea; --time: #dcae5c; --nav: #171c25; --note: #241f15; --note-line: #a8803a;
+          --del: #6f7682; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #10141b; --fg: #e5e8ee; --muted: #9aa3b2; --line: #2a313d;
+          --accent: #93b5ea; --time: #dcae5c; --nav: #171c25; --note: #241f15; --note-line: #a8803a;
+          --del: #6f7682; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; font-size: 17px; font-family: var(--body); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--nav); }
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--nav); border-bottom: 1px solid var(--line);
+        padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+        display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; z-index: 5; }
+  nav a { color: var(--fg); text-decoration: none; font-weight: 600; letter-spacing: 0.02em; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); }
+  main { max-width: 46rem; margin: 0 auto; padding-block: 16px 48px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); overflow-wrap: anywhere; }
+  h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+  h1 { font-size: 2em; line-height: 1.2; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+  h2 { font-size: 1.45em; margin-top: 2em; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { margin-top: 1.6em; font-size: 1.15em; text-wrap: balance; }
+  h4 { margin-top: 1.2em; color: var(--time); font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  ul.days { list-style: none; padding: 0; margin: 1em 0; border-top: 1px solid var(--line); }
+  ul.days li { border-bottom: 1px solid var(--line); }
+  ul.days a { display: block; padding: 14px 4px; font-size: 1.15em; font-weight: 600; text-decoration: none; }
+  [id] { scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  del { color: var(--del); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.93em; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--nav); }
+  blockquote { background: var(--note); border-left: 4px solid var(--note-line); margin: 1em 0; padding: 0.5em 1em; }
+  label.ck { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  label.ck input { width: 20px; height: 20px; margin: 4px 0 0; flex: none; accent-color: var(--accent); }
+  label.ck:has(input:checked) { color: var(--del); text-decoration: line-through; }
+  li:has(> label.ck) { list-style: none; margin-left: -1.4em; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .ck-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ck-bar button { font: inherit; font-size: 0.95em; color: var(--fg); background: var(--nav); border: 1px solid var(--line);
+                   border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+  .ck-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+</style>
+</head>
+<body>
+<nav><a href="#indice">Inizio</a> <a href="#giorni">Giorni</a> <a href="#info-prenotazioni">Prenotazioni</a> <a href="#info-contatti">Contatti</a> <a href="#info-checklist">Checklist</a> <a href="#luoghi">Luoghi</a> <a href="#da-fare">Da fare</a></nav>
+<main>
+<section id="indice" data-view="indice" data-title="Il Cairo 2026">
+<h1>Il Cairo, 4–9 dicembre 2026</h1>
+<p>Elena, Salvatore, Viola, Matteo, Maurizio, Michele, Martina. Due notti a Giza, tre in centro.</p>
+<p><a id="programma"></a></p>
+<h2>I giorni</h2>
+<ul>
+<li><a href="#giorno-04ven"><strong>Venerdì 4</strong></a>: Bologna → Atene → Cairo, notte a Giza</li>
+<li><a href="#giorno-05sab"><strong>Sabato 5</strong></a>: Piramidi con la guida, Grand Egyptian Museum da soli</li>
+<li><a href="#giorno-06dom"><strong>Domenica 6</strong></a>: Saqqara, Memphis, Dahshur; sera in centro</li>
+<li><a href="#giorno-07lun"><strong>Lunedì 7</strong></a>: Cittadella, Cairo copto, Cairo islamico, bazar</li>
+<li><a href="#giorno-08mar"><strong>Martedì 8</strong></a>: Giornata libera; di notte in aeroporto</li>
+<li><a href="#giorno-09mer"><strong>Mercoledì 9</strong></a>: Cairo → Atene → Bologna, a casa alle 09:40</li>
+</ul>
+<p><a id="info"></a></p>
+<h2>Da avere a portata di mano</h2>
+<p><a href="#info-prenotazioni"><strong>Prenotazioni</strong></a> · <a href="#info-contatti"><strong>Contatti</strong></a> · <a href="#info-prima-di-partire"><strong>Prima di partire</strong></a> · <a href="#info-checklist"><strong>Checklist</strong></a> · <a href="#info-soldi"><strong>Soldi</strong></a> · <a href="#da-fare"><strong>Da fare</strong></a></p>
+<p>Altre informazioni: <a href="#info-guida">Guida e programma</a> · <a href="#info-prezzi">Prezzi dei siti</a> · <a href="#info-sconti-studenti">Sconti studenti</a> · <a href="#info-trasporti">Trasporti</a> · <a href="#info-documenti">Documenti e visto</a> · <a href="#info-meteo">Meteo</a></p>
+<p><a id="luoghi"></a></p>
+<h2>Luoghi</h2>
+<p><a href="#luogo-piramidi">Piramidi di Giza</a> · <a href="#luogo-gem">Grand Egyptian Museum</a> · <a href="#luogo-saqqara">Saqqara</a> · <a href="#luogo-memphis-dahshur">Memphis e Dahshur</a> · <a href="#luogo-cittadella">Cittadella di Saladino</a> · <a href="#luogo-copto">Cairo copto</a> · <a href="#luogo-khan-el-khalili">Khan El Khalili</a></p>
+<p><a id="note"></a></p>
+<h2>Ipotesi e note</h2>
+<p><a href="#nota-scalo-atene-artemida">Scalo ad Atene: Artemida</a> · <a href="#nota-deserto-8-dicembre">Deserto, martedì 8</a> · <a href="#nota-esim-egitto">Internet in Egitto</a></p>
+</section>
+<section id="giorni" data-view="giorni" data-title="I giorni">
+<h1>I giorni</h1>
+<ul class="days">
+<li><a href="#giorno-04ven">Venerdì 4 dicembre</a></li>
+<li><a href="#giorno-05sab">Sabato 5 dicembre</a></li>
+<li><a href="#giorno-06dom">Domenica 6 dicembre</a></li>
+<li><a href="#giorno-07lun">Lunedì 7 dicembre</a></li>
+<li><a href="#giorno-08mar">Martedì 8 dicembre</a></li>
+<li><a href="#giorno-09mer">Mercoledì 9 dicembre</a></li>
+</ul>
+</section>
+<section id="da-fare" data-view="da-fare" data-title="Da fare">
+<h1>Da fare</h1>
+<p>Solo lettura: le cose ancora da fare prima di partire, in ordine di scadenza.</p>
+<ul>
+<li><strong>subito</strong>: Controllare i passaporti: validi almeno fino al <strong>4/6/2027</strong>; chi ce l'ha in scadenza lo rinnova adesso<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#info-documenti">Documenti</a></li>
+</ul>
+</li>
+<li><strong>8/11</strong>: Dire all'alloggio di Giza che arrivate verso le 22:00 del 4/12 (Booking o +20 11 16855056)<ul>
+<li>Chi: Elena</li>
+<li>Dove leggere: <a href="#info-prenotazioni">Prenotazioni</a></li>
+</ul>
+</li>
+<li><strong>15/11</strong>: Monalisa: programma accettato (il 5/12 si parte alle 07:30); pagamento spiegato nell'audio di Elena del 25/11. Restano da chiederle: ora di partenza del 5/12 dall'alloggio, bagagli la sera del 6/12, ritiro in centro il 7/12, quale "mastaba colorata", deserto l'8/12<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#info-guida">Guida</a></li>
+</ul>
+</li>
+<li><strong>15/11</strong>: <strong>Decidere</strong> il deserto dell'8/12: Fayoum, quad o cammello alle Piramidi, o niente; chi viene<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#nota-deserto-8-dicembre">Nota</a></li>
+</ul>
+</li>
+<li><strong>16/11</strong>: <strong>Decidere</strong>: Martina ha la ISIC digitale; basta, o ordina anche la fisica? (al GEM forse accettano solo quella)<ul>
+<li>Chi: Martina</li>
+<li>Dove leggere: <a href="#info-sconti-studenti">Sconti studenti</a></li>
+</ul>
+</li>
+<li><strong>dal 19/11</strong>: Aggiungere i numeri d'emergenza egiziani, verificati su Viaggiare Sicuri<ul>
+<li>Chi: Maurizio</li>
+<li>Dove leggere: <a href="#info-contatti">Contatti</a></li>
+</ul>
+</li>
+<li><strong>20/11</strong>: <strong>Decidere</strong> la fascia oraria del GEM e prenotare i biglietti su tickets.gem.eg<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#giorno-05sab">Sabato 5</a></li>
+</ul>
+</li>
+<li><strong>27/11</strong>: <strong>Decidere</strong> se fare la sosta ad Artemida allo scalo del 4/12: chi conta di esserci<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#nota-scalo-atene-artemida">Nota</a></li>
+</ul>
+</li>
+<li><strong>27/11</strong>: <strong>Decidere</strong> l'eSIM per l'Egitto<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#nota-esim-egitto">Confronto</a></li>
+</ul>
+</li>
+<li><strong>28–29/11</strong>: Dettagli del taxi del 4/12 (prezzo noto: 32,42 in tutto), promessi per il weekend: veicolo per 7, punto d'incontro, numero dell'autista; e se l'attesa di 45 minuti si allunga<ul>
+<li>Chi: Elena</li>
+<li>Dove leggere: <a href="#info-prenotazioni">Prenotazioni</a></li>
+</ul>
+</li>
+<li><strong>27/11</strong>: Salvatore e Viola: avere i dati del volo di ritorno (un giorno prima) e della camera in centro del 6 e 7/12<ul>
+<li>Chi: Salvatore</li>
+<li>Dove leggere: <a href="#info-prenotazioni">Prenotazioni</a></li>
+</ul>
+</li>
+<li><strong>27/11</strong>: Prenotare il transfer dall'hotel all'aeroporto: partenza <strong>01:30</strong> del 9/12<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#giorno-08mar">Martedì 8</a></li>
+</ul>
+</li>
+<li><strong>prima del 5/12</strong>: <strong>Decidere</strong> chi entra dentro una piramide (Cheope EGP 1.500, Chefren EGP 280)<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#giorno-05sab">Sabato 5</a></li>
+</ul>
+</li>
+<li><strong>prima di partire</strong>: Contanti: <strong>30 $</strong> a testa per il visto, 374,62 $ in tutto per Giza, sterline egiziane per gli extra; <strong>una penna</strong> a testa<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#info-prima-di-partire">Prima di partire</a></li>
+</ul>
+</li>
+<li><strong>ven 4/12, 15:00</strong>: Cambiare in dollari su Revolut (gratis fino alle 15:00)<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#info-prima-di-partire">Prima di partire</a></li>
+</ul>
+</li>
+<li><strong>3–4/12</strong>: Sciopero segnalato per la partenza: controllare lo stato del volo A3683<ul>
+<li>Chi: ognuno</li>
+<li>Dove leggere: <a href="#giorno-04ven">Venerdì 4</a></li>
+</ul>
+</li>
+<li><strong>prima del 6/12</strong>: Hotel in centro: 110 a testa (Salvatore e Viola 138); decidere su quale Revolut girare i soldi<ul>
+<li>Chi: gruppo</li>
+<li>Dove leggere: <a href="#alloggi">Prenotazioni</a></li>
+</ul>
+</li>
+<li><strong>prima di partire</strong>: Verificare se i biglietti dei siti si pagano davvero con carta; tenere contanti di riserva<ul>
+<li>Chi: Maurizio</li>
+<li>Dove leggere: <a href="#info-prezzi">Prezzi</a></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="giorno-04ven" data-view="giorno-04ven" data-title="Venerdì 4 dicembre">
+<h1>Venerdì 4 dicembre</h1>
+<p><strong>Bologna → Atene → Cairo. Notte a Giza.</strong></p>
+<ul>
+<li><strong>In aeroporto</strong>: <strong>08:30</strong> a Bologna (BLQ)</li>
+<li><strong>Voli</strong>: A3683 <strong>10:30</strong> Bologna → 13:35 Atene · A3934 <strong>18:00</strong> Atene → <strong>19:55</strong> Cairo, terminal 3</li>
+<li><strong>All'arrivo</strong>: visto <strong>30 $ in contanti</strong> a persona (con la tua penna), poi taxi prenotato per Giza</li>
+<li><strong>Dormi</strong>: Pyramids View Suites, Giza (check-in fino alle <strong>23:30</strong>)</li>
+<li><strong>Porta</strong>: passaporto, <strong>una penna</strong>, dollari in contanti (visto e alloggio), un solo bagaglio a mano: trolley 8 kg e 56 × 45 × 25 cm, oppure zaino sotto il sedile</li>
+</ul>
+<h2>Mattina — Bologna</h2>
+<ul>
+<li>In aeroporto entro le <strong>08:30</strong>: 2 ore prima, solo bagaglio a mano.</li>
+<li>⚠️ <strong>Sciopero</strong> segnalato da Elena il 30/11; il volo delle 10:30 è fuori dalla fascia protetta (07–10). Controllate lo stato del volo la sera prima e la mattina.</li>
+<li>Cambio in dollari su Revolut <strong>entro le 15:00</strong>: dopo, nel weekend, costa di più.</li>
+<li>Volo <strong>A3683</strong> Aegean, Bologna Guglielmo Marconi (<strong>BLQ</strong>) 10:30 → Atene Eleftherios Venizelos (<strong>ATH</strong>) 13:35. <a href="https://www.flightradar24.com/data/flights/a3683">Stato del volo</a></li>
+</ul>
+<h2>Pomeriggio — Scalo ad Atene (4h25)</h2>
+<ul>
+<li>Ripartenza alle <strong>18:00</strong>, volo <strong>A3934</strong> per il Cairo. <a href="https://www.flightradar24.com/data/flights/a3934">Stato del volo</a></li>
+<li>🧪 Ipotesi, da decidere: pranzo al mare ad <strong>Artemida</strong>, 18 minuti di taxi. Solo se si atterra entro le 14:15. <a href="#nota-scalo-atene-artemida">Nota</a></li>
+</ul>
+<h2>Sera — Arrivo al Cairo</h2>
+<ul>
+<li>Atterraggio <strong>19:55</strong>, Cairo International (<strong>CAI</strong>), terminal 3.</li>
+<li>Visto all'arrivo: <strong>30 $ in contanti</strong> a persona e una penna per il modulo. Visto e passaporti: circa un'ora (stima).</li>
+<li>Taxi prenotato da Elena, n. <strong>336956270</strong>: l'autista segue il volo.</li>
+<li>⚠️ <strong>Aspetta al massimo 45 minuti dall'atterraggio</strong>: scrivetegli appena scesi dall'aereo.</li>
+<li>Giza è a ~29 km: arrivo verso le <strong>22:00</strong>. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cairo+International+Airport+Terminal+3&amp;destination=29.9841956%2C31.1458439&amp;travelmode=driving">Percorso</a></li>
+</ul>
+<h2>Notte — Pyramids View Suites, Giza</h2>
+<ul>
+<li>Check-in fino alle <strong>23:30</strong>. Booking n. <strong>6329936047</strong>, a nome di Elena.</li>
+<li>Si paga <strong>in contanti, in dollari</strong>: <strong>374,62 $</strong> in tutto per 2 notti.</li>
+<li>Wi-Fi solo nelle aree comuni.</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=29.9841956,31.1458439">Maps</a> · <a href="#info-prenotazioni">Prenotazione completa</a></li>
+</ul>
+<h2>Contatti del giorno</h2>
+<ul>
+<li>Alloggio di Giza: +20 11 16855056</li>
+<li>Taxi: prenotazione 336956270 (numero dell'autista da chiedere a Elena)</li>
+</ul>
+<p><a href="#giorni">Tutti i giorni</a> · <a href="#giorno-05sab">Sabato 5 →</a></p>
+<h2>Fonti</h2>
+<p>Voli dai PDF Aegean; alloggio dal PDF Booking (05/11); taxi da screenshot della conferma (05/11, troncato). Tempi di controlli e strada: stime.</p>
+</section>
+<section id="giorno-05sab" data-view="giorno-05sab" data-title="Sabato 5 dicembre">
+<h1>Sabato 5 dicembre</h1>
+<p><strong>Piramidi al mattino con la guida, Grand Egyptian Museum da soli il pomeriggio.</strong></p>
+<ul>
+<li><strong>Partenza</strong>: visita alle Piramidi dalle <strong>07:30</strong>, con Monalisa e l'auto; ora di partenza dall'alloggio da chiedere</li>
+<li><strong>Pranzo</strong>: a buffet, incluso (bevande escluse)</li>
+<li><strong>Pomeriggio</strong>: GEM, senza guida</li>
+<li><strong>Cena</strong>: libera</li>
+<li><strong>Dormi</strong>: Pyramids View Suites, Giza</li>
+<li><strong>Porta</strong>: passaporto, carta per i biglietti, contanti per le mance</li>
+</ul>
+<h2>Mattina — Piramidi di Giza e Sfinge</h2>
+<ul>
+<li><strong>07:30</strong> inizio della visita con la guida (Monalisa, 25/11). La spianata apre alle 7:00.</li>
+<li>Le tre piramidi (Cheope, Chefren, Micerino) e la Grande Sfinge.</li>
+<li>Biglietto spianata <strong>EGP 700</strong> (studenti EGP 350), con carta.</li>
+<li>Entrare <strong>dentro</strong> una piramide è un biglietto in più: Cheope <strong>EGP 1.500</strong>, Chefren <strong>EGP 280</strong>. Posti limitati: decidere prima.</li>
+</ul>
+<p><a href="#luogo-piramidi">Scheda completa</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pyramids+of+Giza">Maps</a></p>
+<h2>Pomeriggio — Grand Egyptian Museum</h2>
+<ul>
+<li>⚠️ <strong>Biglietti solo online, con data e fascia oraria</strong>, su <a href="https://tickets.gem.eg">tickets.gem.eg</a>. Da prenotare entro il 20/11.</li>
+<li>Prezzo <strong>EGP 1.570–1.830</strong> (studenti 13–24 anni EGP 790–920, con documento).</li>
+<li>Aperto <strong>9:00–21:00</strong>, ultimo ingresso <strong>20:00</strong>.</li>
+<li>Tempo consigliato: <strong>4–5 ore</strong> (Tutankhamon, Gallerie principali, Barche di Cheope).</li>
+<li>Come arrivarci: chiedere a Monalisa se l'auto vi lascia al museo dopo pranzo. Altrimenti taxi, <strong>11 minuti</strong> dall'alloggio.</li>
+</ul>
+<p><a href="#luogo-gem">Scheda completa</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Egyptian+Museum">Maps</a></p>
+<h2>Sera</h2>
+<ul>
+<li>Rientro a Giza: taxi, <strong>11 minuti</strong>.</li>
+<li>Cena libera.</li>
+</ul>
+<h2>Contatti del giorno</h2>
+<ul>
+<li>Guida Monalisa Karam: <a href="https://wa.me/201010747101">WhatsApp +20 1010747101</a></li>
+<li>Alloggio Pyramids View Suites: +20 11 16855056</li>
+</ul>
+<p><a href="#giorno-04ven">← Venerdì 4</a> · <a href="#giorni">Tutti i giorni</a> · <a href="#giorno-06dom">Domenica 6 →</a></p>
+<h2>Fonti</h2>
+<p>Programma della guida (PDF, 30/09); inizio alle 07:30 da un messaggio di Monalisa (25/11). Orari e prezzi di Piramidi e GEM dai siti ufficiali (egymonuments.com, tickets.gem.eg), letti tra il 30/09 e il 01/10/2026: riverificare vicino alla partenza. Tempi in auto da Google Maps.</p>
+</section>
+<section id="giorno-06dom" data-view="giorno-06dom" data-title="Domenica 6 dicembre">
+<h1>Domenica 6 dicembre</h1>
+<p><strong>Saqqara, Memphis e Dahshur con la guida. Sera: trasloco in centro.</strong></p>
+<ul>
+<li><strong>Partenza</strong>: <strong>08:00</strong> da Giza, con Monalisa e l'auto, <strong>con i bagagli</strong></li>
+<li><strong>Check-out</strong>: Pyramids View Suites prima di partire (entro le 12:00)</li>
+<li><strong>Pranzo</strong>: a buffet, incluso (bevande escluse)</li>
+<li><strong>Dormi</strong>: Holy Sheet Plus, centro del Cairo (check-in dalle 13:00)</li>
+<li><strong>Porta</strong>: passaporto, carta per i biglietti, contanti per le mance</li>
+</ul>
+<h2>Saqqara</h2>
+<ul>
+<li>Piramide a gradoni di <strong>Zoser</strong>, Piramide di <strong>Teti</strong> con i Testi delle Piramidi, la "mastaba colorata" (probabilmente quella di Mereruka).</li>
+<li>Biglietto <strong>EGP 600</strong> (studenti EGP 300). Con musei e tombe (Mereruka compresa): <strong>EGP 1.400</strong> (studenti EGP 700).</li>
+<li>42 minuti da Giza. Aperto 08:00, ultimo ingresso 16:00.</li>
+</ul>
+<p><a href="#luogo-saqqara">Scheda completa</a></p>
+<h2>Memphis</h2>
+<ul>
+<li>Il colosso di <strong>Ramses II</strong>, nel museo all'aperto di Mit Rahina.</li>
+<li>Biglietto <strong>EGP 200</strong> (studenti EGP 100). 14 minuti da Saqqara.</li>
+</ul>
+<h2>Dahshur</h2>
+<ul>
+<li><strong>Piramide Rossa</strong> e <strong>Piramide Romboidale</strong>, un solo biglietto: <strong>EGP 200</strong> (studenti EGP 100).</li>
+<li>26 minuti da Memphis.</li>
+</ul>
+<p><a href="#luogo-memphis-dahshur">Scheda Memphis e Dahshur</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=29.9841956%2C31.1458439&amp;destination=Red+Pyramid+Dahshur&amp;waypoints=Saqqara+Step+Pyramid+of+Djoser%7CMit+Rahina+Museum&amp;travelmode=driving">Il giro su Maps</a></p>
+<h2>Sera — Holy Sheet Plus, centro</h2>
+<ul>
+<li>⚠️ Da chiedere a Monalisa: se l'auto vi porta in centro con i bagagli.</li>
+<li>10° piano, 28 Talaat Harb Street. <strong>L'ascensore arriva al 9°</strong>: l'ultimo piano a piedi.</li>
+<li>Al check-in: documento di tutti. Chi ha meno di 18 anni entra solo con un genitore.</li>
+<li>Booking n. <strong>6805644040</strong>. 601,78 $ per 3 notti, si paga anche con carta. Colazione inclusa.</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=30.04948,31.23935">Maps</a> · <a href="#info-prenotazioni">Prenotazione completa</a></li>
+</ul>
+<h2>Contatti del giorno</h2>
+<ul>
+<li>Guida Monalisa Karam: <a href="https://wa.me/201010747101">WhatsApp +20 1010747101</a></li>
+<li>Holy Sheet Plus: +20 15 07799181</li>
+</ul>
+<p><a href="#giorno-05sab">← Sabato 5</a> · <a href="#giorni">Tutti i giorni</a> · <a href="#giorno-07lun">Lunedì 7 →</a></p>
+<h2>Fonti</h2>
+<p>Programma della guida (PDF, 30/09); prezzi da egymonuments.com (30/09–01/10, riverificare); tempi da Google Maps; alloggio dal PDF Booking (05/11).</p>
+</section>
+<section id="giorno-07lun" data-view="giorno-07lun" data-title="Lunedì 7 dicembre">
+<h1>Lunedì 7 dicembre</h1>
+<p><strong>Il Cairo storico con la guida: Cittadella, Cairo copto, Cairo islamico e bazar.</strong></p>
+<ul>
+<li><strong>Colazione</strong>: in hotel, inclusa</li>
+<li><strong>Partenza</strong>: <strong>08:00</strong>, con Monalisa e l'auto</li>
+<li><strong>Pranzo</strong>: a buffet, incluso (bevande escluse)</li>
+<li><strong>Dormi</strong>: Holy Sheet Plus, centro</li>
+<li><strong>Porta</strong>: passaporto, carta per i biglietti, contanti per mance e bazar; spalle e ginocchia coperte per moschee e chiese</li>
+</ul>
+<p>⚠️ Il programma della guida dice "hotel in zona Piramidi": confermare con Monalisa che vi prende in centro.</p>
+<h2>Cittadella di Saladino</h2>
+<ul>
+<li>Fortezza voluta da Saladino nel XII secolo.</li>
+<li>Biglietto <strong>EGP 550</strong> (studenti EGP 275).</li>
+</ul>
+<p><a href="#luogo-cittadella">Scheda completa</a></p>
+<h2>Cairo copto</h2>
+<ul>
+<li>Chiesa Sospesa, Chiesa di San Sergio, Sinagoga Ben Ezra.</li>
+<li><strong>Ingresso libero</strong>; offerta gradita. 12 minuti dalla Cittadella.</li>
+</ul>
+<p><a href="#luogo-copto">Scheda completa</a></p>
+<h2>Cairo islamico e Khan El Khalili</h2>
+<ul>
+<li>Il bazar è <strong>gratis</strong>. Moschee di Al-Azhar e Al-Hussein: ingresso libero, scarpe tolte, fuori dagli orari di preghiera.</li>
+<li>17 minuti dal Cairo copto.</li>
+</ul>
+<p><a href="#luogo-khan-el-khalili">Scheda completa</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cairo+Citadel+Salah+El+Din&amp;destination=Khan+El+Khalili+Cairo&amp;waypoints=Coptic+Cairo&amp;travelmode=driving">Il giro su Maps</a></p>
+<h2>Contatti del giorno</h2>
+<ul>
+<li>Guida Monalisa Karam: <a href="https://wa.me/201010747101">WhatsApp +20 1010747101</a></li>
+<li>Holy Sheet Plus: +20 15 07799181</li>
+</ul>
+<p><a href="#giorno-06dom">← Domenica 6</a> · <a href="#giorni">Tutti i giorni</a> · <a href="#giorno-08mar">Martedì 8 →</a></p>
+<h2>Fonti</h2>
+<p>Programma della guida (PDF, 30/09); prezzi da egymonuments.com (01/10, riverificare); tempi da Google Maps.</p>
+</section>
+<section id="giorno-08mar" data-view="giorno-08mar" data-title="Martedì 8 dicembre">
+<h1>Martedì 8 dicembre</h1>
+<p><strong>Giornata libera. Di notte si parte per l'aeroporto.</strong></p>
+<ul>
+<li><strong>Colazione</strong>: in hotel, inclusa</li>
+<li><strong>Giorno</strong>: libero: deserto, musei o centro</li>
+<li><strong>Cena</strong>: presto, poi riposo</li>
+<li><strong>Partenza per l'aeroporto</strong>: <strong>entro l'01:30</strong> dall'hotel, con il transfer prenotato</li>
+<li><strong>Porta</strong>: bagagli pronti la sera</li>
+</ul>
+<h2>Giorno</h2>
+<ul>
+<li>🧪 Ipotesi deserto: <strong>Fayoum</strong> (giornata intera) o <strong>quad/cammello</strong> dietro le Piramidi (1–2 ore). <a href="#nota-deserto-8-dicembre">Nota</a></li>
+<li>Chi preferisce: musei (Elena) o il centro.</li>
+<li>⚠️ Salvatore e Viola tornano un giorno prima: dati del volo da avere, forse serve un transfer a parte.</li>
+</ul>
+<h2>Notte — verso l'aeroporto</h2>
+<ul>
+<li><strong>01:30</strong> partenza dall'hotel: la camera è vostra fino al check-out del 9/12.</li>
+<li>30–40 minuti di strada di notte (stima). In aeroporto entro le <strong>02:10</strong>.</li>
+<li>⚠️ Transfer notturno <strong>da prenotare</strong>: non contare su un taxi trovato al momento.</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cairo+International+Airport+Terminal+3">Aeroporto, terminal 3</a></li>
+</ul>
+<h2>Contatti del giorno</h2>
+<ul>
+<li>Holy Sheet Plus: +20 15 07799181</li>
+</ul>
+<p><a href="#giorno-07lun">← Lunedì 7</a> · <a href="#giorni">Tutti i giorni</a> · <a href="#giorno-09mer">Mercoledì 9 →</a></p>
+</section>
+<section id="giorno-09mer" data-view="giorno-09mer" data-title="Mercoledì 9 dicembre">
+<h1>Mercoledì 9 dicembre</h1>
+<p><strong>Rientro: Cairo → Atene → Bologna.</strong></p>
+<ul>
+<li><strong>Dall'hotel</strong>: <strong>01:30</strong></li>
+<li><strong>In aeroporto</strong>: <strong>02:10</strong>, Cairo International (CAI), terminal 3</li>
+<li><strong>Voli</strong>: A3931 <strong>04:40</strong> Cairo → 06:40 Atene · A3682 <strong>08:25</strong> Atene → <strong>09:40</strong> Bologna</li>
+</ul>
+<h2>Voli</h2>
+<ul>
+<li><strong>A3931</strong> Aegean, Cairo (<strong>CAI</strong>) 04:40 → Atene (<strong>ATH</strong>) 06:40. <a href="https://www.flightradar24.com/data/flights/a3931">Stato del volo</a></li>
+<li>Scalo di <strong>1h45</strong>, stessa prenotazione.</li>
+<li><strong>A3682</strong> Aegean, Atene 08:25 → Bologna Guglielmo Marconi (<strong>BLQ</strong>) 09:40. <a href="https://www.flightradar24.com/data/flights/a3682">Stato del volo</a></li>
+<li>⚠️ È l'ultimo appuntamento del viaggio: perderlo vuol dire ricomprare i voli.</li>
+</ul>
+<p><a href="#giorno-08mar">← Martedì 8</a> · <a href="#giorni">Tutti i giorni</a></p>
+<h2>Fonti</h2>
+<p>Voli dai PDF Aegean; margini calcolati a ritroso (2h30 prima del decollo), tempi di strada stimati.</p>
+</section>
+<section id="luogo-cittadella" data-view="luogo-cittadella" data-title="Cittadella di Saladino">
+<h1>Cittadella di Saladino</h1>
+<blockquote>
+<p>💶 <strong>Ingresso</strong>: adulto <strong>EGP 550</strong> (~9 €) · studente <strong>EGP 275</strong> (~5 €). Un biglietto per tutto il complesso. Studente = 13–24 anni con tessera. Cambio 1 € = 58,86 EGP (30/09).</p>
+</blockquote>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cairo+Citadel+Salah+El+Din">https://www.google.com/maps/search/?api=1&amp;query=Cairo+Citadel+Salah+El+Din</a></p>
+<p>(Link verificato navigando su Google Maps: risolve correttamente su "Castello Salah Al-Din Al-Ayoubi" / قلعة صلاح الدين, la Cittadella del Cairo.)</p>
+<h2>Come arrivare</h2>
+<p>Si trova nel <strong>centro storico del Cairo</strong> (zona "Islamic Cairo"), su uno sperone delle colline di Mokattam, subito a sud-est del cuore del quartiere islamico medievale — non lontano dalla Moschea-Madrasa del Sultano Hassan. Con guida e auto privata (come da preventivo Monalisa Karam) non serve organizzare un percorso autonomo; a titolo informativo, da qui a Cairo Copto (tappa successiva nella stessa giornata) sono circa <strong>12 minuti / 7 km in auto</strong> con traffico regolare (verificato su Google Maps).</p>
+<h2>Consigli</h2>
+<ul>
+<li>Il pezzo forte è la <strong>Moschea di Mohammed Ali</strong> ("Moschea di alabastro"), all'interno del complesso della cittadella: cupole in stile ottomano, cortile con fontana, interno coperto di alabastro.</li>
+<li>Dalla piazza della moschea e dai bastioni della cittadella si gode una delle migliori <strong>viste panoramiche sul Cairo</strong> (nelle giornate più limpide si intravedono anche le piramidi di Giza in lontananza).</li>
+<li><strong>Biglietto d'ingresso</strong> (verificato live sul sito ufficiale egymonuments.com il 01/10/2026): <strong>Adulto straniero EGP 550</strong> (~€9,4), <strong>Studente 13-24 anni con documento EGP 275</strong> (~€4,7) — cambio 1 EUR = 58,86 EGP, verificato 30/09/2026, vedi <a href="#info-prezzi">Riferimenti generali</a>. Orario invernale: apertura 08:00, ultimo ingresso 16:00. Il biglietto è unico e copre l'intero complesso (le tre moschee e i musei interni).</li>
+<li>Tempo consigliato: <strong>1,5-2 ore</strong> per visitare la Moschea di Mohammed Ali, godersi il panorama e dare un'occhiata rapida agli altri edifici del complesso (Palazzo al-Gawhara, Moschea di al-Nasir Muhammad).</li>
+</ul>
+<h2>Curiosità</h2>
+<ul>
+<li>La cittadella fu fatta costruire da <strong>Saladino</strong> (Salah al-Din al-Ayyubi), fondatore della dinastia ayyubide, tra il <strong>1176 e il 1183</strong>, come centro militare e politico dopo la fine del dominio fatimide e come difesa contro possibili attacchi crociati; i lavori furono completati dai suoi successori (probabilmente sotto al-Kamil, inizio XIII secolo).</li>
+<li>Per quasi <strong>700 anni</strong>, dal XIII secolo fino alla costruzione del Palazzo Abdeen nel XIX secolo, la cittadella fu sede del governo e residenza dei sovrani d'Egitto.</li>
+<li>La Moschea di Mohammed Ali, commissionata da Mohammed Ali Pascià tra il 1830 e il 1848 (completata sotto Said Pascià nel 1857), è chiamata <strong>"Moschea di alabastro"</strong> perché le sue pareti, interne ed esterne, sono rivestite di lastre di alabastro.</li>
+<li>Al suo interno si trova anche la <strong>tomba di Mohammed Ali Pascià</strong>, fondatore della dinastia che ha governato l'Egitto fino al 1952.</li>
+</ul>
+<p><a href="#giorno-07lun">↑ Torna al programma: Lunedì 7 — Cittadella, Copto, Islamico</a></p>
+</section>
+<section id="luogo-copto" data-view="luogo-copto" data-title="Quartiere Copto (Cairo Copto)">
+<h1>Quartiere Copto (Cairo Copto)</h1>
+<blockquote>
+<p>💶 <strong>Ingresso gratuito</strong>: offerta libera.</p>
+</blockquote>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Coptic+Cairo">https://www.google.com/maps/search/?api=1&amp;query=Coptic+Cairo</a></p>
+<p>(Link verificato navigando su Google Maps: risolve su "Coptic Cairo" a Masr al-Qadima/Old Cairo, con Chiesa Sospesa, Museo Copto e Chiesa di San Sergio tutti visibili dentro l'area racchiusa dalle mura della Fortezza di Babilonia.)</p>
+<h2>Come arrivare</h2>
+<p>Zona di <strong>Cairo Copto / Old Cairo</strong> (in arabo Masr al-Qadima), costruita intorno all'antica <strong>Fortezza romana di Babilonia</strong> (II-IV secolo), a sud del centro del Cairo moderno, vicino alla stazione della metro "Mar Girgis". Nella giornata guidata del 7 dicembre è la seconda tappa dopo la Cittadella di Saladino (tappa precedente): con auto privata e guida sono circa <strong>12 minuti / 6-7 km</strong> (verificato su Google Maps, traffico regolare).</p>
+<h2>Consigli</h2>
+<ul>
+<li>Da vedere: la <strong>Chiesa Sospesa</strong> (Hanging Church / Al-Muallaqa), costruita sopra le torri d'ingresso della fortezza romana; la <strong>Sinagoga Ben Ezra</strong>, la più antica sinagoga del Cairo; la <strong>Chiesa di San Sergio</strong> (Abu Serga), una delle chiese più antiche d'Egitto.</li>
+<li>Le tre principali sono molto vicine tra loro e visitabili <strong>a piedi</strong> in sequenza all'interno della stessa area recintata.</li>
+<li><strong>Ingresso</strong>: risulta <strong>gratuito</strong> per tutte e tre (Chiesa Sospesa, Abu Serga, Sinagoga Ben Ezra), con offerta libera ben accetta per il mantenimento dei siti.</li>
+<li>Nota dress code: come per qualunque luogo di culto in Egitto, è prudente presentarsi con <strong>spalle e ginocchia coperte</strong> (non è stata trovata una regola scritta specifica per queste tre chiese — è un'indicazione di buon senso/etichetta generale, non una regola verificata sito per sito).</li>
+</ul>
+<h2>Curiosità</h2>
+<ul>
+<li>Il termine <strong>"copto"</strong> deriva dal greco <em>Aigyptos</em> ("Egitto"), passato in arabo come <em>qibt/qubṭ</em>: indica quindi semplicemente i cristiani d'Egitto, non una setta separata.</li>
+<li>La comunità cristiana copta è una delle più antiche del mondo: il quartiere si è sviluppato dentro e intorno alla Fortezza romana di Babilonia, e per secoli è stato il cuore religioso della cristianità egiziana prima e dopo la conquista islamica.</li>
+<li>Secondo la tradizione, la <strong>Chiesa di San Sergio (Abu Serga)</strong> sorge sopra una cripta dove la <strong>Sacra Famiglia</strong> (Maria, Giuseppe e Gesù bambino) avrebbe trovato rifugio per circa tre mesi durante la fuga in Egitto; la cripta si trova sotto l'altare maggiore, a circa 10 metri di profondità.</li>
+</ul>
+<p><a href="#giorno-07lun">↑ Torna al programma: Lunedì 7 — Cittadella, Copto, Islamico</a></p>
+</section>
+<section id="luogo-gem" data-view="luogo-gem" data-title="Grand Egyptian Museum (GEM)">
+<h1>Grand Egyptian Museum (GEM)</h1>
+<blockquote>
+<p>💶 <strong>Ingresso</strong>: adulto <strong>EGP 1.570–1.830</strong> (~27–31 €) · studente <strong>EGP 790–920</strong> (~13–16 €), secondo la data. Solo online su tickets.gem.eg, con fascia oraria. Studente = 13–24 anni con tessera. Cambio 1 € = 58,86 EGP (30/09).</p>
+</blockquote>
+<p>Visita del pomeriggio di sabato 5 dicembre, <strong>senza guida</strong>, in autonomia (nessuna guida prenotata per questo pomeriggio — vedi <a href="#giorno-05sab">Programma</a>).</p>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Egyptian+Museum">https://www.google.com/maps/search/?api=1&amp;query=Grand+Egyptian+Museum</a></p>
+<p>(Verificato navigando: risolve su "Grande Museo Egizio / Grand Egyptian Museum", 4,7★ su 27.190 recensioni, sito ufficiale gem.eg, tel. +20 2 3531 7344.)</p>
+<h2>Come arrivare</h2>
+<p>Dall'alloggio <strong>Pyramids View Suites</strong> (29.9841956,31.1458439):</p>
+<ul>
+<li><strong>In auto/taxi</strong>: <strong>~11 minuti</strong>, ~9,3 km (percorso più veloce via Cairo-Alexandria Desert Rd) — verificato su Google Maps. È il modo consigliato: il GEM si trova su una strada di scorrimento ai margini del deserto, non adatta a pedoni.</li>
+<li><strong>A piedi</strong>: tecnicamente possibile ma sconsigliato — ~2,7-2,9 km, <strong>38-42 minuti</strong>, in parte lungo strade trafficate/periferiche.</li>
+</ul>
+<p>(Nota: l'itinerario principale riporta "~3,4 km" come stima; la verifica su Google Maps dà un percorso stradale più lungo, ~9,3 km in auto — la differenza è dovuta al percorso viabile reale, non alla distanza in linea d'aria.)</p>
+<h2>Consigli</h2>
+<p><strong>Tempi di visita consigliati</strong> (verificati in precedenza, non ricercati di nuovo in questa sessione):</p>
+<ul>
+<li><strong>3 ore</strong><ul>
+<li>Tappe: Grand Hall e Ramses II (30 min) · Grande Scalinata (30 min) · Gallerie di Tutankhamon (75 min) · Gallerie Principali <strong>oppure</strong> Barche di Cheope (45 min, da scegliere)</li>
+</ul>
+</li>
+<li>
+<p><strong>4-5 ore</strong> (consigliata per il gruppo, permette di non scegliere)</p>
+<ul>
+<li>Tappe: Grand Hall (30 min) · Grande Scalinata (30-45 min) · Tutankhamon (90 min) · Gallerie Principali (90-120 min) · Barche di Cheope (30-45 min) · pausa/orientamento (30 min)</li>
+</ul>
+</li>
+<li>
+<p><strong>Biglietti: da prenotare online in anticipo, con fascia oraria specifica</strong>, su <strong>tickets.gem.eg</strong>. Verificato navigando davvero sul sito in questa sessione: è l'unico sito ufficiale di biglietteria ("This is the only official website for purchasing tickets to the Grand Egyptian Museum"), il flusso di acquisto richiede di scorrere un blocco di informazioni importanti (divieto di treppiedi/drone/selfie stick/live streaming, foto vietate in alcune aree delle Gallerie di Tutankhamon) prima di arrivare alla scelta di data e biglietti — <strong>non si paga semplicemente in loco</strong>. Da completare la prenotazione vera e propria (data 5/12 pomeriggio + numero di persone + eventuale tessera studente) quando il gruppo ha deciso la fascia oraria.</p>
+</li>
+<li><strong>Orari reali per sabato 5 dicembre</strong> (verificati anche su tickets.gem.eg): complesso <strong>8:30-22:00</strong>, gallerie <strong>9:00-21:00</strong>, ultimo ingresso un'ora prima della chiusura delle gallerie (quindi ~20:00).</li>
+<li>Il biglietto d'ingresso comprende Gallerie di Tutankhamon, Gallerie Principali, Grand Hall, Grande Scalinata, Museo delle Barche di Cheope, area commerciale e giardini esterni (confermato sul sito ufficiale).</li>
+<li><strong>Prezzo</strong> (categoria "Arab or Other Nationality", per tutti i non-egiziani): adulto <strong>EGP 1.570-1.830</strong> (~€26,7-31,1, variabile per data — riverificare su tickets.gem.eg vicino alla partenza), studente 13-24 anni con documento <strong>EGP 790-920</strong> (~€13,4-15,6). Cambio usato: 1 EUR = 58,86 EGP (verificato 30/09/2026, vedi <a href="#info-prezzi">Riferimenti generali</a>).</li>
+</ul>
+<h2>Curiosità</h2>
+<ul>
+<li>Il GEM ha aperto <strong>ufficialmente il 1° novembre 2025</strong> (tre giorni di inaugurazione riservati a ospiti VIP) ed è <strong>aperto al pubblico dal 4 novembre 2025</strong> — quindi il gruppo lo visiterà a circa un anno dall'apertura.</li>
+<li>È il <strong>più grande museo al mondo dedicato a una singola civiltà</strong>: si estende su circa 50 ettari, con circa 81.000 m² di spazio espositivo, ospitando oltre 100.000 reperti.</li>
+<li>Custodisce la <strong>collezione completa di Tutankhamon</strong> (5.398 pezzi), riunita ed esposta per intero nello stesso luogo per la prima volta nella storia.</li>
+<li>Tra i pezzi principali: la statua di <strong>Ramses II</strong> alta 11,36 m nella Grand Hall, e le <strong>Barche di Cheope</strong>, imbarcazioni funerarie di oltre 4.500 anni tra le più antiche navi intatte al mondo.</li>
+</ul>
+<p><a href="#giorno-05sab">↑ Torna al programma: Sabato 5 — Grand Egyptian Museum</a></p>
+</section>
+<section id="luogo-khan-el-khalili" data-view="luogo-khan-el-khalili" data-title="Quartiere Islamico e Khan El Khalili">
+<h1>Quartiere Islamico e Khan El Khalili</h1>
+<blockquote>
+<p>💶 <strong>Ingresso gratuito</strong>: bazar, Al-Azhar e Al-Hussein.</p>
+</blockquote>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Khan+El+Khalili+Cairo">https://www.google.com/maps/search/?api=1&amp;query=Khan+El+Khalili+Cairo</a></p>
+<p>(Link verificato navigando su Google Maps: risolve su "Khan el-Khalili", il bazar nel cuore del Quartiere Islamico, a pochi passi dalla Moschea di Al-Azhar.)</p>
+<h2>Come arrivare</h2>
+<p>Dal Cairo Copto (tappa precedente nella stessa giornata) il Quartiere Islamico/Khan El Khalili è più a nord, verso il centro storico: con auto privata sono circa <strong>17 minuti / 12 km</strong> (verificato su Google Maps, traffico regolare — a quell'ora della giornata il tempo reale può variare). Khan El Khalili è il bazar situato nel cuore del Quartiere Islamico (Fatimide), quindi le due tappe si visitano di fatto come un'unica passeggiata.</p>
+<h2>Consigli</h2>
+<ul>
+<li>Il <strong>bazar di Khan El Khalili</strong>: vicoli coperti pieni di botteghe di spezie, argenteria, essenze/profumi, tessuti e souvenir. La <strong>contrattazione sul prezzo</strong> è la norma (non è previsto un prezzo fisso per gran parte della merce turistica) — utile partire da un'offerta ben più bassa del prezzo chiesto.</li>
+<li>Cosa comprare: <strong>spezie</strong> (miscele locali, zafferano, hibiscus/karkadè), <strong>argento</strong> lavorato, <strong>essenze</strong> profumate vendute sfuse, tessuti.</li>
+<li>Moschee principali del Quartiere Islamico da vedere di passaggio: <strong>Al-Azhar</strong> (una delle più antiche moschee-università del mondo islamico) e <strong>Al-Hussein</strong> (moschea molto venerata, si dice custodisca la testa dell'Imam Hussein, nipote del profeta Maometto).</li>
+<li><strong>Momento migliore</strong>: mattina o tardo pomeriggio, evitando le ore più calde e centrali; il bazar è più vivo e "atmosferico" verso sera, quando si accendono le luci delle botteghe.</li>
+</ul>
+<h2>Curiosità</h2>
+<ul>
+<li>Il bazar fu fondato nel <strong>1382</strong> dall'emiro mamelucco <strong>Jaharkas al-Khalili</strong>, sul sito di un antico cimitero reale fatimide; fu poi ampliato dai sultani mamelucchi <strong>Barquq</strong> e <strong>Qaitbay</strong>, che aggiunsero le porte monumentali e i caravanserragli ancora oggi visibili.</li>
+<li>Il Quartiere Islamico occupa il nucleo della città fondata nel <strong>969 d.C.</strong> dal generale fatimide <strong>Jawhar al-Siqilli</strong> per conto del califfo al-Mu'izz, che la chiamò <em>al-Qahira</em> (da cui il nome "Il Cairo").</li>
+<li><strong>Al-Azhar</strong> fu completata nel 972 d.C.: la sua università collegata è considerata la <strong>più antica università operante ininterrottamente al mondo</strong>, ancora oggi centro di riferimento della teologia sunnita.</li>
+<li><strong>Al-Hussein</strong> fu costruita nel 1154 d.C. dal califfo fatimide al-Zafir.</li>
+</ul>
+<h2>Biglietti</h2>
+<ul>
+<li>Il <strong>bazar è gratuito</strong>, nessun biglietto d'ingresso.</li>
+<li><strong>Al-Azhar</strong> e <strong>Al-Hussein</strong>: risultano a <strong>ingresso libero</strong> per i visitatori (togliersi le scarpe, evitare gli orari di preghiera); non è stato trovato un biglietto a pagamento specifico per nessuna delle due — da riverificare sul posto se la situazione fosse cambiata.</li>
+</ul>
+<p><a href="#giorno-07lun">↑ Torna al programma: Lunedì 7 — Cittadella, Copto, Islamico</a></p>
+</section>
+<section id="luogo-memphis-dahshur" data-view="luogo-memphis-dahshur" data-title="Memphis e Dahshur">
+<h1>Memphis e Dahshur</h1>
+<blockquote>
+<p>💶 <strong>Ingresso</strong>: Memphis adulto <strong>EGP 200</strong> · studente <strong>EGP 100</strong>; Dahshur uguale. In tutto ~7 € adulto, ~3,5 € studente. Studente = 13–24 anni con tessera. Cambio 1 € = 58,86 EGP (30/09).</p>
+</blockquote>
+<p>Previste lo stesso giorno di Saqqara (6 dicembre), come tappe vicine sullo stesso percorso — vedi <a href="#info-guida">callout sulla guida</a> (giornata non ancora quotata dalla guida).</p>
+<h2>Google Maps</h2>
+<ul>
+<li><strong>Memphis</strong> (Mit Rahina Museum, museo a cielo aperto dell'antica capitale): <a href="https://www.google.com/maps/search/?api=1&amp;query=Mit+Rahina+Museum">https://www.google.com/maps/search/?api=1&amp;query=Mit+Rahina+Museum</a>
+  (verificato: è la scheda Google attiva e corretta — attenzione, cercando genericamente "Memphis Open Air Museum" Google Maps propone una scheda diversa segnata come "Chiuso definitivamente", probabilmente un duplicato non aggiornato; "Mit Rahina Museum" è quella giusta, 4.500+ recensioni, aperta tutti i giorni)</li>
+<li><strong>Dahshur — Piramide Rossa</strong>: <a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Pyramid+Dahshur">https://www.google.com/maps/search/?api=1&amp;query=Red+Pyramid+Dahshur</a></li>
+<li><strong>Dahshur — Piramide Romboidale</strong>: <a href="https://www.google.com/maps/search/?api=1&amp;query=Bent+Pyramid+Dahshur">https://www.google.com/maps/search/?api=1&amp;query=Bent+Pyramid+Dahshur</a></li>
+</ul>
+<h2>Come arrivare</h2>
+<p>Da Saqqara (Piramide di Djoser):
+- <strong>→ Memphis</strong>: 14 minuti / 6,3 km in auto (verificato su Google Maps). Percorso: <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Saqqara+Step+Pyramid+of+Djoser&amp;destination=Mit+Rahina+Museum&amp;travelmode=driving">https://www.google.com/maps/dir/?api=1&amp;origin=Saqqara+Step+Pyramid+of+Djoser&amp;destination=Mit+Rahina+Museum&amp;travelmode=driving</a>
+- <strong>→ Memphis → Dahshur (Piramide Rossa)</strong>: altri 26 minuti / circa 9-10,5 km da Memphis (verificato). Percorso: <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Mit+Rahina+Museum&amp;destination=Red+Pyramid+Dahshur&amp;travelmode=driving">https://www.google.com/maps/dir/?api=1&amp;origin=Mit+Rahina+Museum&amp;destination=Red+Pyramid+Dahshur&amp;travelmode=driving</a></p>
+<p>Le tre tappe (Saqqara, Memphis, Dahshur) sono quindi tutte vicine sullo stesso asse a sud di Giza, percorribili in sequenza in circa 40 minuti di trasferimenti totali tra una tappa e l'altra (esclusi i tempi di visita).</p>
+<h2>Consigli</h2>
+<ul>
+<li><strong>Memphis</strong>: piccolo museo a cielo aperto nell'antica capitale dell'Egitto unificato. Da vedere in priorità: il <strong>colosso di Ramses II disteso</strong> (calcare, circa 10 m di lunghezza — originariamente oltre 13 m, mancano gambe e piedi) in un padiglione dedicato, e la <strong>sfinge di alabastro</strong> nel cortile del museo. Visita rapida, <strong>30-45 minuti</strong> sono sufficienti.</li>
+<li><strong>Dahshur — Piramide Rossa</strong>: si può entrare (corridoio in discesa di circa 60 m, poi risalita verso le camere interne — impegnativo ma fattibile, non serve un grande sforzo fisico ma un minimo di tenuta in spazi stretti).</li>
+<li><strong>Dahshur — Piramide Romboidale</strong>: di norma vista solo dall'esterno durante un tour guidato standard; l'ingresso alle camere interne esiste ma richiede un percorso più lungo e faticoso (tunnel stretto, scale a più piani) — da valutare se il gruppo ha tempo ed è interessato.</li>
+</ul>
+<h2>Prezzi ingresso (verificato su egymonuments.com, sito ufficiale di biglietteria — dato più affidabile di una stima precedente basata su fonti generiche/tour operator)</h2>
+<ul>
+<li><strong>Memphis (Mit Rahina)</strong><ul>
+<li>Adulto straniero: EGP 200 (~€3,4)</li>
+<li>Studente straniero (13-24, documento richiesto): EGP 100 (~€1,7)</li>
+</ul>
+</li>
+<li><strong>Dahshur (biglietto unico, include sia Piramide Rossa sia Romboidale)</strong><ul>
+<li>Adulto straniero: EGP 200 (~€3,4)</li>
+<li>Studente straniero (13-24, documento richiesto): EGP 100 (~€1,7)</li>
+</ul>
+</li>
+</ul>
+<p>Orari invernali (dicembre) per entrambi: 08:00 - ultimo ingresso 16:00, tutti i giorni.</p>
+<p>Nota: una ricerca precedente aveva stimato Dahshur "~150-200 EGP" e Memphis "prezzo non trovato" — il prezzo verificato ora sul sito ufficiale di biglietteria è <strong>EGP 200 adulto / EGP 100 studente per entrambi i siti</strong>, leggermente più alto della fascia bassa stimata in precedenza.</p>
+<p>Cambio usato: 1 EUR = 58,86 EGP (verificato 30/09/2026, vedi <a href="#info-prezzi">Riferimenti generali</a>).</p>
+<h2>Curiosità</h2>
+<ul>
+<li><strong>Memphis</strong> fu fondata (tradizionalmente, circa 3100 a.C.) come prima capitale dell'Egitto unificato, all'epoca del leggendario re Menes/Narmer: per oltre 2000 anni fu uno dei centri politici e religiosi più importanti del paese, sede del culto del dio Ptah. Oggi ne resta ben poco in piedi (gran parte della pietra fu riutilizzata nei secoli per costruire il Cairo islamico) — il museo a cielo aperto raccoglie i reperti superstiti più importanti.</li>
+<li>La <strong>sfinge di alabastro</strong> di Memphis, alta 4 m e lunga 8 m (circa 90 tonnellate), è la seconda sfinge più grande d'Egitto dopo quella di Giza. Fu riportata alla luce solo nel 1912 dall'archeologo britannico Flinders Petrie; non porta iscrizioni che ne identifichino il faraone raffigurato con certezza (ipotesi: Hatshepsut o un Amenhotep).</li>
+<li>La <strong>Piramide Romboidale</strong> di Dahshur è "curva" perché fu il secondo dei tre grandi progetti piramidali del faraone <strong>Sneferu</strong> (IV dinastia, padre di Cheope): a circa metà altezza l'inclinazione cambia bruscamente da 54° a 43,5°, quasi certamente perché durante la costruzione comparvero crepe e segni di instabilità strutturale dovuti alla pendenza troppo ripida — i costruttori corressero l'angolo in corsa per evitarne il collasso.</li>
+<li>La <strong>Piramide Rossa</strong>, costruita subito dopo dallo stesso Sneferu con un angolo di 43° fin dall'inizio, è considerata la prima piramide a facce lisce completata con successo nella storia egizia — il diretto predecessore della Piramide di Cheope a Giza. Il nome deriva dalla tonalità rossastra del calcare con cui è costruita.</li>
+</ul>
+<p><a href="#giorno-06dom">↑ Torna al programma: Domenica 6 — Saqqara, Memphis, Dahshur</a></p>
+</section>
+<section id="luogo-piramidi" data-view="luogo-piramidi" data-title="Piramidi di Giza + Grande Sfinge">
+<h1>Piramidi di Giza + Grande Sfinge</h1>
+<blockquote>
+<p>💶 <strong>Ingresso spianata e Sfinge</strong>: adulto <strong>EGP 700</strong> (~12 €) · studente <strong>EGP 350</strong> (~6 €). Dentro una piramide si paga a parte: Cheope EGP 1.500 / 750, Chefren EGP 280 / 140. Studente = 13–24 anni con tessera. Cambio 1 € = 58,86 EGP (30/09).</p>
+</blockquote>
+<p>Visita della mattina di sabato 5 dicembre, con guida privata (Monalisa Karam), auto privata con autista, visita dalle <strong>7:30</strong> (messaggio di Monalisa del 25/11). Pranzo a buffet incluso nel preventivo guida (senza bevande). 🔄 Nel <a href="#info-guida">programma</a> la mattinata è solo Piramidi + Sfinge; Saqqara è passata al 6/12.</p>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Pyramids+of+Giza">https://www.google.com/maps/search/?api=1&amp;query=Pyramids+of+Giza</a></p>
+<p>(Verificato navigando: risolve su "Piramidi di Giza" / Giza Plateau, sito archeologico, 4,6★ su 112.532 recensioni, con link al sito ufficiale.)</p>
+<h2>Come arrivare</h2>
+<p>Dall'alloggio <strong>Pyramids View Suites</strong> (Nazlet El-Semman, Raed Salam street, Giza — 29.9841956,31.1458439):</p>
+<ul>
+<li><strong>A piedi</strong>: ~1,8-1,9 km, <strong>27-28 minuti</strong> (percorso pianeggiante, verificato su Google Maps).</li>
+<li><strong>In auto/taxi</strong>: <strong>~9 minuti</strong>.</li>
+</ul>
+<p>Per la visita del 5/12 il gruppo si muove comunque con l'auto privata della guida (visita dalle 7:30), quindi il tragitto non è un problema logistico a sé.</p>
+<h2>Consigli</h2>
+<ul>
+<li><strong>Luce/foto</strong>: la mattina presto è il momento migliore — meno calura, meno folla e luce più morbida per le foto. L'ingresso alla spianata apre alle <strong>7:00</strong> (orario invernale, ultimo ingresso 16:00, verificato sul portale ufficiale di biglietteria egymonuments.com) e la visita con la guida inizia alle 7:30, quindi si arriva comunque in una fascia favorevole.</li>
+<li><strong>Cosa vedere</strong>: le tre piramidi principali — <strong>Cheope/Khufu</strong> (la più grande), <strong>Chefren/Khafre</strong> (riconoscibile per la cima con rivestimento originale ancora visibile) e <strong>Micerino/Menkaure</strong> (la più piccola) — più la <strong>Grande Sfinge</strong>, scavata a ridosso del tempio funerario di Chefren.</li>
+<li><strong>Ingresso alle camere interne</strong>: è un biglietto <strong>aggiuntivo</strong> rispetto all'ingresso spianata, acquistabile sullo stesso portale ufficiale (egymonuments.com), verificato in questa sessione fino alla schermata reale di selezione:</li>
+<li><strong>Interno Piramide di Cheope (Khufu)</strong>: <strong>EGP 1.500</strong> adulto straniero (~€25,5) / <strong>EGP 750</strong> studente straniero (~€12,7).</li>
+<li><strong>Interno Piramide di Chefren (Khafre)</strong>: <strong>EGP 280</strong> adulto straniero (~€4,8) / <strong>EGP 140</strong> studente straniero (~€2,4) — opzione più economica se si vuole comunque vedere un interno.</li>
+<li>Cambio usato: 1 EUR = 58,86 EGP (verificato 30/09/2026, vedi <a href="#info-prezzi">Riferimenti generali</a>).</li>
+<li>L'ingresso alla Piramide di Micerino non risultava tra gli addon proposti su questo portale al momento della verifica.</li>
+<li>L'accesso interno è contingentato (posti limitati al giorno) e in genere pagabile solo online/in loco lo stesso giorno: se qualcuno del gruppo vuole entrare, va deciso e verificato in anticipo, non dato per scontato.</li>
+</ul>
+<h2>Curiosità</h2>
+<ul>
+<li>La Piramide di Cheope fu costruita per il faraone <strong>Khufu (Cheope)</strong>, secondo sovrano della IV dinastia, che regnò circa dal 2589 al 2566 a.C.; la costruzione risale quindi al <strong>XXVI secolo a.C.</strong> circa.</li>
+<li>Alta originariamente <strong>146,5 metri</strong> (oggi ~137 m per l'erosione e la perdita del rivestimento esterno), è stata <strong>la struttura più alta del mondo per circa 3.800 anni</strong>.</li>
+<li>La <strong>Grande Sfinge</strong> è un monolite di calcare lungo <strong>73 m</strong>, alto <strong>20 m</strong>, scavato intorno al XXVI secolo a.C.; è tradizionalmente attribuita al faraone <strong>Chefren (Khafre)</strong>, ma l'identità del volto raffigurato (Cheope, Chefren o Djedefre) resta dibattuta tra gli egittologi.</li>
+<li>Le tre piramidi principali del Plateau di Giza appartengono a tre generazioni della stessa famiglia reale: Cheope, suo figlio Chefren e il figlio di questo, Micerino.</li>
+</ul>
+<p><a href="#giorno-05sab">↑ Torna al programma: Sabato 5 — Piramidi di Giza</a></p>
+</section>
+<section id="luogo-saqqara" data-view="luogo-saqqara" data-title="Saqqara (necropoli)">
+<h1>Saqqara (necropoli)</h1>
+<blockquote>
+<p>💶 <strong>Ingresso sito generale</strong>: adulto <strong>EGP 600</strong> (~10 €) · studente <strong>EGP 300</strong> (~5 €). Tombe e musei extra: biglietto all-inclusive EGP 1.400 / 700. Studente = 13–24 anni con tessera. Cambio 1 € = 58,86 EGP (30/09).</p>
+</blockquote>
+<p>🔄 Giornata (6 dicembre) quotata da Monalisa Karam nel <a href="#info-guida">programma</a>: Piramide a gradoni di Zoser, Piramide di Teti con Testi delle Piramidi, mastaba colorata, poi Memphis e Dahshur.</p>
+<h2>Google Maps</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Saqqara+Step+Pyramid+of+Djoser">https://www.google.com/maps/search/?api=1&amp;query=Saqqara+Step+Pyramid+of+Djoser</a></p>
+<p>(verificato navigando: centra sulla Piramide di Djoser, con Necropoli di Saqqara, Piramide di Teti, Museo Imhotep e Serapeum visibili nelle vicinanze)</p>
+<h2>Come arrivare</h2>
+<p>Da Giza (alloggio del gruppo, Nazlet El-Semman — 29.9841956,31.1458439): <strong>42 minuti / 19,1 km in auto</strong>, percorso più veloce con traffico regolare (verificato su Google Maps, indicazioni in tempo reale il giorno della verifica). Il gruppo in chat ha stimato "circa un'ora" — la stima è leggermente alta rispetto al tempo standard, ma realistica se si aggiunge margine per traffico più intenso in orario di punta mattutino. Percorso: <a href="https://www.google.com/maps/dir/?api=1&amp;origin=29.9841956,31.1458439&amp;destination=Saqqara+Step+Pyramid+of+Djoser&amp;travelmode=driving">https://www.google.com/maps/dir/?api=1&amp;origin=29.9841956,31.1458439&amp;destination=Saqqara+Step+Pyramid+of+Djoser&amp;travelmode=driving</a></p>
+<h2>Consigli</h2>
+<ul>
+<li><strong>Piramide a Gradoni di Zoser</strong>: il pezzo forte del sito, è la piramide più antica d'Egitto — da vedere con calma. Tempo consigliato per l'intera area di Saqqara (Zoser + dintorni + eventuali tombe extra): <strong>2-3 ore</strong>.</li>
+<li><strong>Mastaba colorata</strong>: quasi certamente la <strong>Mastaba di Mereruka</strong> (visir di re Teti, VI dinastia) — è la mastaba più grande e meglio conservata di Saqqara (circa 30-32 stanze), con rilievi dipinti molto vivaci di scene di vita quotidiana (pesca, caccia, lavorazione dei metalli, navigazione). <strong>Attenzione</strong>: l'ingresso alla Mastaba di Mereruka richiede un biglietto separato (non incluso nel biglietto base del sito, vedi sotto).</li>
+<li>Piramide di Teti: accessibile con il biglietto base (vedi sotto), si scende in un corridoio verso la camera funeraria — interessante ma meno scenografica dall'esterno (è ridotta a un cumulo), il valore è nei Testi delle Piramidi all'interno.</li>
+</ul>
+<h2>Prezzi ingresso (verificato su egymonuments.com, sito ufficiale di biglietteria)</h2>
+<ul>
+<li><strong>Sito generale Saqqara</strong><ul>
+<li>Adulto straniero: EGP 600 (~€10,2)</li>
+<li>Studente straniero (13-24, documento richiesto): EGP 300 (~€5,1)</li>
+<li>Include: Piramide a Gradoni di Zoser, Piramide di Teti, area della necropoli</li>
+</ul>
+</li>
+<li><strong>All-inclusive</strong> (visto in una ricerca precedente)<ul>
+<li>Adulto straniero: EGP 1.400 (~€23,8)</li>
+<li>Studente straniero (13-24, documento richiesto): EGP 700 (~€11,9)</li>
+<li>Include: Sito generale + Museo Imhotep + Tombe dei Nobili + Tombe del Nuovo Regno + Tomba di Mereruka + Tomba di Mehu</li>
+</ul>
+</li>
+</ul>
+<p>Il biglietto all-inclusive costa di più perché aggiunge musei e tombe che <strong>non sono compresi</strong> nel biglietto base — in particolare la Mastaba di Mereruka (che altrimenti richiederebbe un biglietto a parte, circa EGP 200 / ~€3,4 secondo fonti di settore, da riverificare vicino alla data). Il Serapeum di Saqqara è un'altra area a pagamento separato (circa EGP 340 / ~€5,8), non inclusa in nessuno dei due biglietti sopra.</p>
+<p>Orari invernali (dicembre): 08:00 - ultimo ingresso 16:00.</p>
+<p>Cambio usato: 1 EUR = 58,86 EGP (verificato 30/09/2026, vedi <a href="#info-prezzi">Riferimenti generali</a>).</p>
+<h2>Curiosità</h2>
+<ul>
+<li>La <strong>Piramide a Gradoni di Zoser</strong> (2667-2648 a.C. circa) è il più antico grande edificio in pietra del mondo ancora in piedi: nacque come mastaba tradizionale, poi fu ampliata in sei "gradini" sovrapposti fino a 60 metri di altezza.</li>
+<li>L'architetto fu <strong>Imhotep</strong>, alto funzionario di re Djoser: fu il primo architetto della storia di cui si conosca il nome, e il faraone lo onorò facendo incidere il suo nome accanto al proprio su un piedistallo all'interno del complesso.</li>
+<li>La <strong>Piramide di Teti</strong> (VI dinastia, circa 2345-2323 a.C.) contiene la seconda più antica raccolta conosciuta di <strong>Testi delle Piramidi</strong>: formule sacre e inni incisi nella camera funeraria per guidare il faraone nell'aldilà — sono i testi religiosi più antichi conosciuti dell'antico Egitto e l'origine dei successivi Testi dei Sarcofagi e del Libro dei Morti. La piramide fu riscoperta nel 1882 dall'egittologo francese Gaston Maspero.</li>
+<li>La Mastaba di Mereruka, riportata alla luce nel 1892, è rimasta talmente ben conservata che i colori originali dei rilievi sono ancora visibili in molte stanze.</li>
+</ul>
+<p><a href="#giorno-06dom">↑ Torna al programma: Domenica 6 — Saqqara, Memphis, Dahshur</a></p>
+</section>
+<section id="info-checklist" data-view="info-checklist" data-title="Checklist della valigia">
+<h1>Checklist della valigia</h1>
+<p><strong>Un solo bagaglio a mano</strong>: trolley fino a <strong>8 kg</strong> e <strong>56 × 45 × 25 cm</strong>, oppure zaino sotto il sedile. <strong>Un solo power bank</strong>, fino a 100 Wh. Vale per la tariffa Light: chi ne ha un'altra controlli la sua.</p>
+<p><strong>Meteo</strong> (previsioni del 02/12): minime 11°, massime 18–20°, niente pioggia. Mattine fresche: si veste a strati, niente ombrello. Martedì 8, nel deserto, raffiche e forse polvere. <a href="#info-meteo">Meteo</a></p>
+<h2>Documenti e soldi (addosso, non in valigia)</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="f0c60ecd"> <span>Passaporto valido almeno fino al <strong>4/6/2027</strong></span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="4d3b113d"> <span>Carte d'imbarco sul telefono (check-in online)</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="13cc33b1"> <span><strong>30 $ in contanti</strong> per il visto</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="ccec53df"> <span><strong>Una penna</strong> per il modulo del visto</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="2c7abbce"> <span>Dollari per Giza: la quota della tua camera</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="dec70ee9"> <span>Un po' di sterline egiziane per mance e bazar</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="e3a32008"> <span>Carta di pagamento e una di riserva; Revolut cambiato in <strong>dollari</strong> entro ven 4/12 ore 15:00</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="139e0c4c"> <span>Tessera studente, per chi ce l'ha</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="2afa79d0"> <span>Tessera sanitaria; assicurazione di viaggio se c'è</span></label></li>
+</ul>
+<h2>Farmaci (in cabina, nella confezione originale)</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="0cdde285"> <span>I tuoi farmaci per tutti i giorni, più 2 di scorta, con la ricetta</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="06ceee6b"> <span>Kit base: antidiarroico, fermenti, analgesico, cerotti, disinfettante mani</span></label></li>
+</ul>
+<h2>Vestiti (5 giorni)</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="a033dc20"> <span>Magliette leggere, almeno 2 a maniche lunghe (spalle coperte per moschee e chiese)</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="b3ad708e"> <span>Pantaloni lunghi o gonna sotto il ginocchio</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="d01c8299"> <span>Felpa o pile caldo: mattine a 11°, partenze alle 07:30</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="04bfc7b6"> <span>Giacca leggera antivento, addosso in aereo</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="65ac557f"> <span>Scarpe chiuse comode, addosso (polvere, sabbia, scale)</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="9b2532d4"> <span>Ciabatte (hotel; nelle moschee si tolgono le scarpe)</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="8f93aca2"> <span>Biancheria e pigiama</span></label></li>
+</ul>
+<h2>Sole e polvere</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="eac7a190"> <span>Occhiali da sole e cappello</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="e42991bf"> <span>Crema solare, al massimo 100 ml</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="74385407"> <span>Bandana o foulard (polvere, sole, deserto; per le donne anche per le moschee)</span></label></li>
+</ul>
+<h2>Igiene (liquidi al massimo 100 ml, in una busta trasparente da 1 L)</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="b83dc6aa"> <span>Spazzolino, dentifricio piccolo, deodorante</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="ca2a351f"> <span>Salviettine e gel per le mani</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="63f6ee56"> <span>Fazzoletti: nei bagni pubblici spesso manca la carta</span></label></li>
+</ul>
+<h2>Elettronica</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="a70c533a"> <span><strong>eSIM installata entro il 3/12</strong> <a href="#nota-esim-egitto">Internet in Egitto</a></span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="0113ad68"> <span>Caricatore e cavi</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="83a94352"> <span>Prese in Egitto <strong>tipo C e F, 220 V</strong>: la spina italiana a 3 poli in fila (L) <strong>non entra</strong>, serve un adattatore</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="c6dad390"> <span>Auricolari</span></label></li>
+</ul>
+<h2>Piccole cose</h2>
+<ul>
+<li><label class="ck"><input type="checkbox" data-k="68194a7f"> <span>Borraccia, vuota ai controlli</span></label></li>
+<li><label class="ck"><input type="checkbox" data-k="cad4c76a"> <span>Zainetto ripiegabile per le visite</span></label></li>
+</ul>
+<p>Pesate la valigia piena: sopra 8 kg si toglie dai vestiti, non dai farmaci.</p>
+<p class="ck-bar" hidden><span class="ck-count"></span> <button type="button" class="ck-reset">Togli tutte le spunte</button> <span class="ck-msg"></span></p>
+
+<script>
+(function () {
+  var KEY = "cairo-2026-checklist", state = {};
+  var boxes = [].slice.call(document.querySelectorAll("label.ck input"));
+  var bar = document.querySelector(".ck-bar"), btn = bar.querySelector(".ck-reset"), msg = bar.querySelector(".ck-msg");
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    bar.querySelector(".ck-count").textContent = n + " / " + boxes.length;
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener("change", function () { state[b.dataset.k] = b.checked; save(); update(); msg.textContent = ""; });
+  });
+  var armed = false;
+  btn.addEventListener("click", function () {
+    if (!armed) { armed = true; btn.textContent = "Conferma: togli tutte le spunte"; msg.textContent = ""; return; }
+    boxes.forEach(function (b) { b.checked = false; }); state = {}; save(); update();
+    armed = false; btn.textContent = "Togli tutte le spunte"; msg.textContent = "Spunte tolte.";
+  });
+  bar.hidden = false;
+  update();
+})();
+</script>
+</section>
+<section id="info-contatti" data-view="info-contatti" data-title="Contatti">
+<h1>Contatti</h1>
+<ul>
+<li><strong>Guida Monalisa Karam</strong><ul>
+<li>Numero: <a href="https://wa.me/201010747101">WhatsApp +20 1010747101</a></li>
+</ul>
+</li>
+<li><strong>Pyramids View Suites, Giza (4–6/12)</strong><ul>
+<li>Numero: +20 11 16855056</li>
+</ul>
+</li>
+<li><strong>Holy Sheet Plus, centro (6–9/12)</strong><ul>
+<li>Numero: +20 15 07799181</li>
+</ul>
+</li>
+<li><strong>Assistenza Booking.com, 24 ore</strong><ul>
+<li>Numero: +39 02 233 31 342</li>
+</ul>
+</li>
+<li><strong>Taxi aeroporto del 4/12</strong><ul>
+<li>Numero: prenotazione 336956270 (numero dell'autista da chiedere a Elena)</li>
+</ul>
+</li>
+</ul>
+<p>Numeri d'emergenza egiziani: da aggiungere dopo averli verificati su Viaggiare Sicuri.</p>
+<h2>Fonti</h2>
+<p>Numeri presi dai PDF di Booking e della guida.</p>
+</section>
+<section id="info-documenti" data-view="info-documenti" data-title="Documenti e visto">
+<h1>Documenti e visto</h1>
+<p>Verificato su <a href="https://www.viaggiaresicuri.it/find-country/country/EGY">Viaggiare Sicuri – Egitto</a> (Farnesina, scheda aggiornata al 21/07/2026, letta il 01/11/2026):</p>
+<ul>
+<li><strong>Passaporto</strong> con validità residua di almeno <strong>6 mesi alla data di arrivo</strong> → valido almeno fino al <strong>4/6/2027</strong>. In alternativa, solo per turismo: carta d'identità elettronica valida per l'espatrio (sempre &gt; 6 mesi) <strong>più due fototessere</strong>, senza le quali il visto non viene rilasciato.</li>
+<li><strong>Visto obbligatorio</strong>: per turismo si fa all'arrivo in aeroporto, <strong>25 dollari USA in contanti</strong> (o l'equivalente in euro in contanti) a persona, massimo 28 giorni.</li>
+<li><strong>Deciso il 30/11: il visto si fa in aeroporto, non online.</strong> Il visto online può richiedere fino a 14 giorni e i diritti non si rimborsano mai. Nessuno lo chieda online.</li>
+<li><strong>Portate 30 $ in contanti a testa.</strong> Elena scrive 30 $, la Farnesina 25 $: con 30 $ si copre il caso peggiore. Carte e bancomat lì spesso non funzionano.</li>
+<li><strong>Una penna a testa</strong> per compilare il modulo: in aeroporto spesso non ce ne sono.</li>
+<li>Per il minore (Michele): la scheda non dice nulla di specifico — ⚠️ non verificato se servono documenti in più quando viaggia con un solo genitore.</li>
+</ul>
+</section>
+<section id="info-guida" data-view="info-guida" data-title="Guida privata — preventivi ricevuti">
+<h1>Guida privata — preventivi ricevuti</h1>
+<p>Guida: <strong>Monalisa Karam</strong> — <a href="https://wa.me/201010747101">WhatsApp +20 1010747101</a> (lingua italiana).</p>
+<p>🔄 <strong>Programma aggiornato di Monalisa</strong> (PDF, "Programma per Elena", 7 persone, hotel in zona Piramidi; il nome del file indica il 30/09/2026 alle 19:13; letto il 05/11). Copre la riorganizzazione del 30/09:</p>
+<ol>
+<li><strong>5 dicembre</strong>, visita dalle <strong>07:30</strong> (messaggio di Monalisa del 25/11; il PDF diceva partenza alle 08:00): mattina Piramidi di Giza + Sfinge con guida privata; pomeriggio <strong>GEM da soli</strong>, senza guida.</li>
+<li><strong>6 dicembre</strong>, partenza <strong>08:00</strong>: Saqqara (Piramide a gradoni di Zoser, Piramide di Teti con i Testi delle Piramidi, mastaba colorata) + Memphis (Colosso di Ramses II) + Dahshur (Piramide Rossa e Romboidale), con guida.</li>
+<li><strong>7 dicembre</strong>, partenza <strong>08:00</strong>: Cittadella di Saladino + Quartiere Copto + Quartiere Islamico + Khan El Khalili.</li>
+</ol>
+<ul>
+<li><strong>Prezzo totale: 105 € a persona</strong> per i 3 giorni (735 € per 7, calcolato).</li>
+<li><strong>Incluso</strong>: guida privata in italiano, auto privata con autista, pranzo a buffet senza bevande (5, 6 e 7/12).</li>
+<li><strong>Non incluso</strong>: biglietti dei siti (si comprano sul posto con carta), biglietto del GEM, bevande, cena, mance, spese personali.</li>
+<li>⚠️ Il PDF non dice: se il gruppo ha accettato, come e quando si paga, dove vi prende il 7/12 (dal 6/12 dormite in centro, non più "in zona Piramidi"), e se la sera del 6/12 l'auto vi porta con i bagagli all'alloggio in centro. Il PDF non dice quale mastaba sia la "mastaba colorata".</li>
+</ul>
+<p><del>Due giorni già quotati e accettati dal gruppo (28-29/09), <strong>70 € a persona totali</strong>: 5/12 Piramidi + Sfinge + Saqqara, 7/12 Cittadella + Copto + Islamico + Khan El Khalili.</del> Superato dal programma qui sopra; il callout sul conflitto con la riorganizzazione del 30/09 è risolto.</p>
+</section>
+<section id="info-meteo" data-view="info-meteo" data-title="Meteo">
+<h1>Meteo</h1>
+<p>Previsioni per il Cairo, lette il <strong>02/12</strong>: media di 5 modelli (ECMWF, GFS, ICON, Météo-France, UKMO, da Open-Meteo). Più il giorno è lontano, meno modelli arrivano fin lì e meno è sicuro.</p>
+<ul>
+<li><strong>Ven 4</strong>: 11° → 20°, niente pioggia</li>
+<li>brezza, raffiche fino a ~35 km/h</li>
+<li><strong>Sab 5</strong>: 11° → 19°, niente pioggia</li>
+<li>brezza leggera</li>
+<li><strong>Dom 6</strong>: 11° → 19°, niente pioggia</li>
+<li>brezza, qualche raffica</li>
+<li><strong>Lun 7</strong>: 11° → 19°, niente pioggia</li>
+<li>brezza leggera; un modello su quattro dà ancora vento più forte</li>
+<li><strong>Mar 8</strong> (deserto): 11° → 18°, niente pioggia</li>
+<li>brezza, raffiche fino a ~35 km/h: polvere possibile nel deserto</li>
+<li><strong>Mer 9</strong>: 11° → 18°, niente pioggia</li>
+<li>brezza leggera; solo 2 modelli, poco sicuro</li>
+</ul>
+<p>In breve: mattine fresche (9–11° nei modelli più freddi), pomeriggi miti, secco. Si veste a strati, niente ombrello.</p>
+<p>Rispetto al 29/11: le temperature sono le stesse; il vento forte di lunedì 7 non c'è più.</p>
+</section>
+<section id="info-prenotazioni" data-view="info-prenotazioni" data-title="Prenotazioni">
+<h1>Prenotazioni</h1>
+<p>Tutti i codici in un posto. I PDF sono nel repo, non nell'app.</p>
+<p><a id="voli"></a></p>
+<h2>Voli — Aegean Airlines, tariffa Light</h2>
+<ul>
+<li><strong>A3683</strong><ul>
+<li>Quando: ven 4/12, 10:30 → 13:35</li>
+<li>Da → A: Bologna (<strong>BLQ</strong>) → Atene (<strong>ATH</strong>)</li>
+</ul>
+</li>
+<li><strong>A3934</strong><ul>
+<li>Quando: ven 4/12, 18:00 → 19:55</li>
+<li>Da → A: Atene (<strong>ATH</strong>) → Cairo (<strong>CAI</strong>), terminal 3</li>
+</ul>
+</li>
+<li><strong>A3931</strong><ul>
+<li>Quando: mer 9/12, 04:40 → 06:40</li>
+<li>Da → A: Cairo (<strong>CAI</strong>), terminal 3 → Atene (<strong>ATH</strong>)</li>
+</ul>
+</li>
+<li>
+<p><strong>A3682</strong></p>
+<ul>
+<li>Quando: mer 9/12, 08:25 → 09:40</li>
+<li>Da → A: Atene (<strong>ATH</strong>) → Bologna (<strong>BLQ</strong>)</li>
+</ul>
+</li>
+<li>
+<p>Codici: <strong>9EWPOQ</strong> (Maurizio e Michele) · <strong>9EYM3N</strong> (Martina).</p>
+</li>
+<li>Bagaglio: <strong>un solo pezzo</strong> a testa, niente stiva. O un trolley fino a <strong>8 kg</strong> e <strong>56 × 45 × 25 cm</strong>, o una borsa o uno zaino piccolo sotto il sedile. Non tutti e due.</li>
+<li>Se le cappelliere sono piene, il trolley va in stiva gratis al gate: togliete prima computer, macchine fotografiche e power bank (uno solo, fino a 100 Wh).</li>
+<li>Elena, Salvatore, Viola e Matteo sono sugli stessi voli (Maurizio, 25/11). Salvatore e Viola tornano un giorno prima: volo di ritorno da recuperare.</li>
+</ul>
+<p><a id="alloggi"></a></p>
+<h2>Alloggi</h2>
+<h3>4 → 6/12 · Pyramids View Suites, Giza</h3>
+<ul>
+<li><strong>Booking</strong>: <strong>6329936047</strong>, a nome di Elena</li>
+<li><strong>Indirizzo</strong>: Nazlet El-Semman, Raed Salam street, Giza · <a href="https://www.google.com/maps/search/?api=1&amp;query=29.9841956,31.1458439">Maps</a></li>
+<li><strong>Telefono</strong>: +20 11 16855056</li>
+<li><strong>Check-in / out</strong>: ven 4/12 13:00–23:30 · dom 6/12 11:00–12:00</li>
+<li><strong>Camere</strong>: Junior Suite con terrazza (1 adulto + ragazzo di 16 anni) 114,68 $ · Tripla (2 adulti + ragazzo di 14 anni) 145,26 $ · Matrimoniale (2 adulti) 114,68 $</li>
+<li><strong>Totale</strong>: <strong>374,62 $</strong> (circa 333 €), 2 notti, tasse incluse</li>
+<li><strong>Pagamento</strong>: <strong>solo contanti, in dollari</strong></li>
+<li><strong>Cancellazione</strong>: gratis fino al 4/12 ore 18:00</li>
+<li><strong>Chi con chi</strong>: Martina dorme con Maurizio e Michele (30/11)</li>
+<li><strong>Note</strong>: gestione italiana; Wi-Fi solo nelle aree comuni; parcheggio gratuito; 1,8 km dalle Piramidi, 11 min in auto dal GEM</li>
+</ul>
+<h3>6 → 9/12 · Holy Sheet Plus, centro del Cairo</h3>
+<ul>
+<li><strong>Booking</strong>: <strong>6805644040</strong>, a nome di Elena</li>
+<li><strong>Indirizzo</strong>: 10° piano, 28 Talaat Harb Street, Downtown · <a href="https://www.google.com/maps/search/?api=1&amp;query=30.04948,31.23935">Maps</a></li>
+<li><strong>Telefono</strong>: +20 15 07799181</li>
+<li><strong>Check-in / out</strong>: dom 6/12 dalle 13:00 · mer 9/12 entro le 12:00</li>
+<li><strong>Camere</strong>: Tripla Deluxe (2 adulti + ragazzo di 14 anni) 345,76 $ · Doppia Deluxe a letti singoli (2 adulti) 256,02 $</li>
+<li><strong>Totale</strong>: <strong>601,78 $</strong> (circa 536 €), 3 notti, colazione inclusa</li>
+<li><strong>Pagamento</strong>: in dollari, <strong>anche con carta</strong></li>
+<li><strong>Cancellazione</strong>: gratis fino al 4/12 ore 23:59</li>
+<li><strong>Note</strong>: ascensore fino al 9° piano; minorenni solo con un genitore; documento di tutti al check-in; Wi-Fi ovunque</li>
+</ul>
+<p>Quote (Elena, 01/12): <strong>110 a testa</strong>, <strong>138 Salvatore e Viola</strong>. L'hotel prende le carte ma non pagamenti singoli: i soldi girano su una o al massimo due Revolut. Valuta non scritta.</p>
+<p>Salvatore e Viola tornano un giorno prima: l'ultima notte in centro si è in cinque. Per il 6 e il 7/12 hanno una camera loro, fuori da questa prenotazione (Maurizio, 25/11): dettagli da avere.</p>
+<p><a id="taxi"></a></p>
+<h2>Taxi aeroporto → Giza, venerdì 4/12</h2>
+<ul>
+<li>Prenotazione <strong>336956270</strong>, fatta da Elena. Ritiro al Cairo (CAI) alle 19:55, l'autista segue il volo A3934.</li>
+<li>Aspetta <strong>al massimo 45 minuti</strong> dall'atterraggio.</li>
+<li>Prezzo: <strong>32,42 in tutto</strong> (Elena; valuta non scritta, quasi certamente euro).</li>
+<li>Da sapere ancora: veicolo per 7, punto d'incontro, numero dell'autista.</li>
+</ul>
+<p><a id="guida"></a></p>
+<h2>Guida — Monalisa Karam, 5–7/12</h2>
+<ul>
+<li><strong>105 € a persona</strong> per 3 giorni: guida in italiano, auto con autista, pranzo a buffet. Biglietti esclusi.</li>
+<li>Programma accettato; il 5/12 visita dalle 07:30. Pagamento: audio girato da Elena il 25/11. <a href="#info-guida">Programma</a></li>
+<li>105 € a testa confermati da Elena il 29/11.</li>
+</ul>
+<h2>Fonti</h2>
+<p>PDF Aegean e Booking (letti il 05/11), screenshot del taxi (05/11), PDF della guida (30/09).</p>
+</section>
+<section id="info-prezzi" data-view="info-prezzi" data-title="Riferimenti generali">
+<h1>Riferimenti generali</h1>
+<h2>Tessera studente / sconti ingressi (13-24 anni)</h2>
+<p>Vedi nota dedicata: <a href="#info-sconti-studenti">Sconti studenti e musei</a> — riguarda in particolare Michele (13 anni, medie) e Martina (nipote, università). In chat anche Elena ha segnalato la cosa a tutto il gruppo il 30/09 ("fare la tessera dello studente […] sconti sugli ingressi ad esempio piramidi e GEM 50%").</p>
+<h2>Prezzi ingresso siti (verificati su fonti ufficiali, stranieri)</h2>
+<ul>
+<li><strong>Grand Egyptian Museum</strong><ul>
+<li>Adulto: EGP 1.570-1.830 (~€26,7-31,1 — variabile per data, verificare su tickets.gem.eg vicino alla partenza)</li>
+<li>Studente (13-24, documento richiesto): EGP 790-920 (~€13,4-15,6)</li>
+</ul>
+</li>
+<li><strong>Museo Egizio di Tahrir (se visitato)</strong><ul>
+<li>Adulto: EGP 550 (~€9,4)</li>
+<li>Studente (13-24, documento richiesto): EGP 275 (~€4,7)</li>
+</ul>
+</li>
+<li><strong>Piramidi di Giza (spianata + Sfinge)</strong><ul>
+<li>Adulto: EGP 700 (~€11,9)</li>
+<li>Studente (13-24, documento richiesto): EGP 350 (~€5,9)</li>
+</ul>
+</li>
+<li><strong>Cittadella di Saladino</strong><ul>
+<li>Adulto: EGP 550 (~€9,4)</li>
+<li>Studente (13-24, documento richiesto): EGP 275 (~€4,7)</li>
+</ul>
+</li>
+<li><strong>Saqqara</strong><ul>
+<li>Adulto: EGP 600 (~€10,2)</li>
+<li>Studente (13-24, documento richiesto): EGP 300 (~€5,1)</li>
+</ul>
+</li>
+<li><strong>Dahshur</strong><ul>
+<li>Adulto: EGP 200 (~€3,4)</li>
+<li>Studente (13-24, documento richiesto): EGP 100 (~€1,7)</li>
+</ul>
+</li>
+<li><strong>Memphis (Mit Rahina Museum)</strong><ul>
+<li>Adulto: EGP 200 (~€3,4)</li>
+<li>Studente (13-24, documento richiesto): EGP 100 (~€1,7)</li>
+</ul>
+</li>
+<li><strong>Cairo Copto (chiese/sinagoga)</strong><ul>
+<li>Adulto: gratuito (offerta libera)</li>
+<li>Studente (13-24, documento richiesto): —</li>
+</ul>
+</li>
+<li><strong>Khan El Khalili / Quartiere Islamico</strong><ul>
+<li>Adulto: gratuito</li>
+<li>Studente (13-24, documento richiesto): —</li>
+</ul>
+</li>
+</ul>
+<p>Cambio usato per le conversioni: <strong>1 EUR = 58,86 EGP</strong> (Google Finance, verificato il 30/09/2026 22:33 UTC) — da riverificare vicino alla data del viaggio, la sterlina egiziana è storicamente volatile.</p>
+<p>Biglietto separato per entrare <strong>dentro</strong> le piramidi (non incluso nel prezzo spianata sopra, verificato su egymonuments.com): interno Piramide di Cheope EGP 1.500 adulto (~€25,5) / EGP 750 studente (~€12,7); interno Piramide di Chefren, alternativa più economica, EGP 280 adulto (~€4,8) / EGP 140 studente (~€2,4). Da decidere se interessa al gruppo.</p>
+</section>
+<section id="info-prima-di-partire" data-view="info-prima-di-partire" data-title="Prima di partire">
+<h1>Prima di partire</h1>
+<h2>Documenti</h2>
+<ul>
+<li><strong>Passaporto</strong> valido almeno fino al <strong>4/6/2027</strong>.</li>
+<li>In alternativa, solo per turismo: carta d'identità elettronica valida per l'espatrio <strong>più due fototessere</strong>.</li>
+<li>Minorenne con un solo genitore: non chiaro se servano documenti in più (da verificare).</li>
+<li><strong>Visto in aeroporto</strong>, non online (deciso il 30/11).</li>
+<li><strong>Una penna a testa</strong> per il modulo del visto.</li>
+<li><a href="#info-documenti">Documenti e visto</a></li>
+</ul>
+<h2>Soldi</h2>
+<ul>
+<li><strong>30 $ in contanti</strong> a persona per il visto, all'arrivo.</li>
+<li>Revolut: meglio cambiare in <strong>dollari</strong> che in sterline egiziane. Il cambio è senza costi fino a <strong>venerdì 4/12 alle 15:00</strong>, anche dall'aeroporto.</li>
+<li><strong>Dollari in contanti</strong> per l'alloggio di Giza: 374,62 $ in tutto, da dividere per camera.</li>
+<li>Sterline egiziane (EGP) per bevande, cene e mance.</li>
+<li>Biglietti dei siti: con carta, ma tenete contanti di riserva.</li>
+</ul>
+<h2>Bagaglio</h2>
+<ul>
+<li><strong>Un solo pezzo</strong> a testa (tariffa Light, niente stiva): o un trolley fino a <strong>8 kg</strong> e <strong>56 × 45 × 25 cm</strong>, o una borsa/zaino piccolo sotto il sedile.</li>
+<li>Un solo power bank, fino a 100 Wh, nel bagaglio a mano.</li>
+<li>
+<p>Se le cappelliere sono piene il trolley va in stiva gratis al gate: tenete a portata computer, macchina fotografica e power bank.</p>
+</li>
+<li>
+<p>Cosa mettere in valigia: <a href="#info-checklist">Checklist</a>.</p>
+</li>
+</ul>
+<h2>Telefono</h2>
+<ul>
+<li>Internet in Egitto: eSIM da 5 giorni, da 2,31 € (3 GB) a 14,71 € (quasi illimitata). <a href="#nota-esim-egitto">Confronto</a></li>
+<li>Check-in online di tutti i voli, carte d'imbarco sul telefono.</li>
+</ul>
+<h2>Studenti</h2>
+<ul>
+<li>Ragazzi 13–24 anni con tessera: ingressi a metà prezzo. <a href="#info-sconti-studenti">Sconti studenti</a></li>
+</ul>
+</section>
+<section id="info-sconti-studenti" data-view="info-sconti-studenti" data-title="Sconti studenti: musei e siti archeologici del Cairo">
+<h1>Sconti studenti: musei e siti archeologici del Cairo</h1>
+<p>Appunti raccolti in sessione preparatoria. Per voli, alloggio e programma giorno per giorno vedi le sezioni precedenti.</p>
+<h2>Il problema di partenza</h2>
+<p>La Carta Giovani italiana <strong>non è utilizzabile</strong>: copre la fascia 18-30 anni, mio figlio (13 anni) non rientra. Lo sconto studenti nei siti egiziani si ottiene con un <strong>documento che attesti lo status di studente</strong>, non con quella carta.</p>
+<h2>Documenti che useremo per questo viaggio</h2>
+<ul>
+<li><strong>Nipote</strong>: tessera di iscrizione all'università — documento standard, sempre accettato come prova di status studente.</li>
+<li><strong>Figlio</strong> (13 anni, Istituto Comprensivo Porretta): certificato di iscrizione alle medie + passaporto (attesta identità/età; in Italia non esiste una tessera studente con foto per le scuole medie).</li>
+</ul>
+<blockquote>
+<p><strong>Da verificare prima della partenza</strong>
+- ⚠️ Il certificato di iscrizione scolastica da solo (senza foto) è accettato ai botteghini come "documento studente valido"? Casi reali riportati online (forum/Facebook, non fonte ufficiale) confermano che spesso basta un "school ID"/certificato scolastico anche senza ISIC, ma nessun sito ufficiale lo garantisce esplicitamente — dipende dal bigliettaio.
+- ⚠️ Come backup più solido, resta disponibile la <strong>ISIC</strong> (International Student Identity Card): riconosciuta internazionalmente, età minima 12 anni (nessun massimo — ⚠️ non riverificato il 01/11), costo 13€ (solo digitale, via e-mail entro 72 ore lavorative) o 🔄 <strong>20€</strong> (fisica + digitale; spedita entro 7 giorni lavorativi con GLS) — <del>16€</del>, prezzo corretto su <a href="https://isic.it/card">isic.it/card</a> il 01/11/2026. Richiede fototessera + un documento con nome, cognome, nome dell'istituto e anno scolastico in corso. Non ancora acquistata.
+- 🔄 Verifica del 01/11/2026: le fonti ufficiali egiziane (biglietteria GEM, Ministero del Turismo) chiedono solo una "valid student ID/card", senza nominare la ISIC né escludere i documenti italiani. Fonti non ufficiali recenti riportano che al GEM serve una tessera studenti internazionale <strong>fisica</strong> (foto della tessera e lettere dell'università rifiutate, con biglietto intero in loco). Per Michele la scelta più sicura è quindi la <strong>ISIC fisica</strong>; la tessera universitaria di Martina è probabilmente accettata, ma non è garantito. 🔄 Martina ha la <strong>ISIC digitale</strong> (06/11): se basti al GEM o serva anche la fisica è da decidere.
+- ⚠️ Validità ISIC 1 anno dall'acquisto, poi va ricomprata (non è un rinnovo agevolato).</p>
+</blockquote>
+<h2>Prezzi ufficiali 2026 (verificati sui siti ufficiali)</h2>
+<ul>
+<li><strong>Grand Egyptian Museum</strong> (nuovo, Giza)<ul>
+<li>Adulto straniero: EGP 1.570 (~€26,7)</li>
+<li>Studente straniero (13-24 anni, documento richiesto in loco): <strong>EGP 790</strong> (~€13,4)</li>
+</ul>
+</li>
+<li><strong>Museo Egizio di Tahrir</strong> (vecchio, centro Cairo)<ul>
+<li>Adulto straniero: EGP 550 (~€9,4)</li>
+<li>Studente straniero (13-24 anni, documento richiesto in loco): <strong>EGP 275</strong> (~€4,7)</li>
+</ul>
+</li>
+<li><strong>Piramidi di Giza</strong> (spianata + Sfinge, ingresso base)<ul>
+<li>Adulto straniero: EGP 700 (~€11,9)</li>
+<li>Studente straniero (13-24 anni, documento richiesto in loco): <strong>EGP 350</strong> (~€5,9)</li>
+</ul>
+</li>
+</ul>
+<p>Note:
+- Il Grand Egyptian Museum indica esplicitamente "Valid student ID is required on site" per la fascia 13-24 anni.
+- Prezzo Piramidi = solo ingresso alla spianata. Entrare dentro la Piramide di Cheope o altre camere interne è un biglietto aggiuntivo separato: EGP 1.500 adulto (~€25,5) / EGP 750 studente (~€12,7) — verificato successivamente su egymonuments.com, vedi <a href="#info-prezzi">Riferimenti generali</a>.
+- Cambio usato: <strong>1 EUR = 58,86 EGP</strong> (Google Finance, verificato 30/09/2026) — da riverificare vicino alla data di viaggio, la sterlina egiziana è storicamente volatile.</p>
+<h2>Fonti consultate</h2>
+<ul>
+<li><code>tickets.gem.eg</code> — biglietteria ufficiale del Grand Egyptian Museum, prezzi presi in tempo reale dal flusso di acquisto (categoria "Arab or Other Nationality", che il sito stesso definisce per "all non-Egyptian visitors").</li>
+<li><code>egymonuments.gov.eg</code> — pagina ufficiale del Ministero del Turismo e delle Antichità per il Museo Egizio di Tahrir.</li>
+<li>Per le Piramidi di Giza: nessuna biglietteria ufficiale unica online trovata: prezzo EGP 700/350 concorde su più fonti indipendenti 2026 (pyramids-of-giza.org, cairotourism.org, discoverytoursegypt.com). Il PDF ufficiale del Ministero (mota.gov.eg, ultimo aggiornamento gennaio 2024) riporta cifre più basse (540/270): probabile aumento prezzi nel frattempo, quindi <strong>non affidabile per il valore assoluto</strong>, solo come conferma che la struttura adulto/studente esiste.</li>
+<li>Info generali ISIC: isic.it (sito italiano ufficiale del distributore).</li>
+</ul>
+<p><a href="#info-prezzi">↑ Torna al programma: Riferimenti generali</a></p>
+</section>
+<section id="info-soldi" data-view="info-soldi" data-title="Soldi: quanto e come">
+<h1>Soldi: quanto e come</h1>
+<p>Stima a testa, voli esclusi, fatta il 02/12. Cambi: 1 $ = 0,889 € (Booking di Giza, 05/11); 1 € = 58,86 EGP (30/09). I numeri con ~ sono stime.</p>
+<h2>In breve</h2>
+<ul>
+<li><strong>Circa 500 € a testa</strong> da spendere sul posto (studenti circa 460 €).</li>
+<li><strong>In dollari, contanti</strong>: circa <strong>85 $</strong> a testa (visto 30 $ + Giza circa 54 $).</li>
+<li><strong>In sterline egiziane (EGP)</strong>: per pasti, bevande e mance; circa 120 € a testa in 5 giorni, in parte anche con carta.</li>
+<li><strong>Con carta</strong>: hotel in centro, biglietti dei siti (da verificare: tenete contanti di riserva).</li>
+<li><strong>Revolut</strong>: cambiare in dollari, non in sterline; gratis fino a <strong>venerdì 4/12 alle 15:00</strong>.</li>
+</ul>
+<h2>Voce per voce</h2>
+<ul>
+<li><strong>Visto all'arrivo</strong>: <strong>30 $</strong> (~27 €)<ul>
+<li>Contanti in dollari, con la penna per il modulo.</li>
+</ul>
+</li>
+<li><strong>Alloggio di Giza, 2 notti</strong>: <strong>~54 $</strong> (~48 €)<ul>
+<li>374,62 $ in tutto per 7, solo contanti in dollari; la quota esatta dipende dalla camera.</li>
+</ul>
+</li>
+<li><strong>Hotel in centro, 3 notti</strong>: <strong>110 €</strong> (Salvatore e Viola 138 €)<ul>
+<li>Con carta; soldi da girare su una Revolut ancora da decidere.</li>
+</ul>
+</li>
+<li><strong>Guida Monalisa</strong>: <strong>105 €</strong><ul>
+<li>Modalità di pagamento spiegata nell'audio di Elena del 25/11.</li>
+</ul>
+</li>
+<li><strong>Taxi aeroporto → Giza</strong>: <strong>~5 €</strong><ul>
+<li>32,42 in tutto, diviso per 7.</li>
+</ul>
+</li>
+<li><strong>Transfer notturno → aeroporto</strong>: <strong>~3 €</strong><ul>
+<li>Non ancora prenotato; stima.</li>
+</ul>
+</li>
+<li><strong>Ingressi</strong>: adulto <strong>~67 €</strong> (3.950 EGP), studente <strong>~34 €</strong> (1.975 EGP)<ul>
+<li>Piramidi, GEM (fascia media), Saqqara, Memphis, Dahshur, Cittadella. Dettaglio in <a href="#info-prezzi">Prezzi dei siti</a>.</li>
+</ul>
+</li>
+<li><strong>Pasti fuori dal pranzo della guida</strong>: <strong>~100 €</strong> (~20 € al giorno)</li>
+<li><strong>Mance</strong>: <strong>~20 €</strong><ul>
+<li>Guida e autista, più varie.</li>
+</ul>
+</li>
+<li><strong>eSIM</strong>: <strong>4–15 €</strong><ul>
+<li>Trip.com 5 giorni: 5 GB 3,87 €, 10 GB 6,48 €, senza limiti 15,19 € (02/12). Vedi <a href="#nota-esim-egitto">Internet in Egitto</a>.</li>
+</ul>
+</li>
+</ul>
+<h2>Facoltativi, non nel totale</h2>
+<ul>
+<li>Deserto l'8/12: quad o cammello 40–80 $ a testa (~36–71 €). <a href="#nota-deserto-8-dicembre">Nota</a></li>
+<li>Dentro la piramide di Cheope 1.500 EGP (~25 €), di Chefren 280 EGP (~5 €).</li>
+<li>Pranzo ad Artemida allo scalo del 4/12.</li>
+</ul>
+</section>
+<section id="info-trasporti" data-view="info-trasporti" data-title="Trasporti al Cairo">
+<h1>Trasporti al Cairo</h1>
+<ul>
+<li><strong>Aeroporto → Giza (4/12)</strong> : 🔄 taxi prenotato da Elena, n. <strong>336956270</strong>, ritiro alle 19:55 con monitoraggio del volo, attesa fino a 45 min (vedi <a href="#giorno-04ven">Transfer verso Giza</a>). Prezzo 32,42 in tutto (Elena). ~29 km.</li>
+<li><strong>5, 6 e 7 dicembre</strong> : 🔄 auto privata con autista inclusa nel <a href="#info-guida">programma della guida</a> (105 €/persona per i 3 giorni; <del>70 €/persona per 5 e 7/12</del>). La sera del 6/12 spostamento Giza → Cairo centro: da chiedere se con la stessa auto e i bagagli.</li>
+<li><strong>5 dicembre pomeriggio (GEM)</strong> : in autonomia — ~11 min in auto dall'alloggio (taxi/Uber), sconsigliato a piedi.</li>
+<li><strong>8 dicembre</strong> : giornata libera, nessun mezzo prenotato.</li>
+<li><strong>Notte 8→9</strong> : transfer notturno Cairo centro → aeroporto da prenotare in anticipo.</li>
+</ul>
+</section>
+<section id="nota-deserto-8-dicembre" data-view="nota-deserto-8-dicembre" data-title="Deserto, martedì 8 dicembre">
+<h1>Deserto, martedì 8 dicembre</h1>
+<p><strong>Ipotesi, non decisa.</strong> Ultimo giorno: la sera si parte per l'aeroporto (dall'alloggio entro l'<strong>01:30</strong> del 9/12).</p>
+<h2>Due opzioni</h2>
+<ul>
+<li><strong>Fayoum</strong><ul>
+<li>Cosa: laghi e cascate di Wadi El Rayan, fossili di balene a Wadi Al-Hitan (UNESCO)</li>
+<li>Quanto dura: giornata intera</li>
+<li>Strada: ~2 h per tratta (stima, da verificare)</li>
+<li>Prezzo online: <strong>100–320 $ a persona</strong>, tour privato</li>
+<li>Per chi: chi vuole il deserto vero</li>
+</ul>
+</li>
+<li><strong>Deserto delle Piramidi</strong><ul>
+<li>Cosa: quad o cammello dietro le Piramidi di Giza, al tramonto</li>
+<li>Quanto dura: 1–2 ore</li>
+<li>Strada: ~45 min dal centro (stima)</li>
+<li>Prezzo online: <strong>40–80 $ a persona</strong></li>
+<li>Per chi: chi vuole una giornata leggera prima della notte in aeroporto</li>
+</ul>
+</li>
+</ul>
+<p>Il <strong>Deserto Bianco</strong> (Bahariya) è troppo lontano per un giorno.</p>
+<h2>Come organizzarlo</h2>
+<ol>
+<li><strong>Prima chiedere a Monalisa</strong>: ha già auto, autista e il gruppo; sa che dal 6/12 dormite in centro.</li>
+<li>Confrontare con 1–2 offerte online (recensioni, cancellazione gratuita).</li>
+<li><strong>Non</strong> aspettare di essere lì: le offerte davanti alle Piramidi non hanno recensioni e il giorno dopo si parte di notte.</li>
+</ol>
+<p>Chi non viene: musei (Elena) o giornata libera in centro.</p>
+<h2>Da chiarire</h2>
+<ul>
+<li>Chi viene. Salvatore e Viola tornano un giorno prima (25/11).</li>
+<li>Per Wadi Al-Hitan: se serve un fuoristrada (non verificato).</li>
+<li>Ora di rientro: entro sera, per riposare prima dell'01:30.</li>
+</ul>
+<p><a href="#giorno-08mar">↑ Torna al programma: Martedì 8</a></p>
+<h2>Fonti</h2>
+<p>Ricerca del 05/11/2026, prezzi da siti di prenotazione, non verificati sul sito dei singoli operatori: <a href="https://www.tourradar.com/t/352748">TourRadar</a> · <a href="https://www.expedia.com/things-to-do/private-tour-to-fayoum-oasis-and-wadi-al-rian-from-cairo.a49765610.activity-details">Expedia – Fayoum privato</a> · <a href="https://magpie.travel/things-to-do/a-day-desert-adventure-from-cairo-to-valley-of-the-whales-wadi-hitan-and-wadi-rayan/0433dd61-1a23-4862-861e-ca910be70997">Magpie – Wadi Hitan e Rayan</a> · <a href="https://www.expedia.com.my/things-to-do/atv-quad-bike-or-camel-ride-at-giza-pyramids-sahara-desert-sunset.a50785887.activity-details">Expedia – quad e cammello a Giza</a> · <a href="https://www.aaa.com/tripcanvas/thing-to-do/quad-bike-atv-tours-in-desert-of-giza-pyramids-with-egyptian-tea-387236P2">AAA – quad Giza</a></p>
+</section>
+<section id="nota-esim-egitto" data-view="nota-esim-egitto" data-title="Internet in Egitto — eSIM e SIM per il viaggio al Cairo (4/9 dicembre 2026)">
+<h1>Internet in Egitto — eSIM e SIM per il viaggio al Cairo (4/9 dicembre 2026)</h1>
+<p>Nota per tutti i viaggiatori. Raccolta il 01/11/2026.</p>
+<p>Prezzi di Trip.com, Nomad, Saily e Airalo <strong>letti sui siti ufficiali il 01/11/2026</strong> (in euro, possono cambiare); Trip.com e Nomad <strong>riletti il 02/12/2026</strong>. Gli altri sono presi da siti di confronto e <strong>non verificati</strong>.</p>
+<h2>In breve</h2>
+<ul>
+<li><strong>Il più economico: Trip.com</strong>, eSIM 5 giorni con 100 GB al giorno a 10 Mbps per 🔄 <strong>15,19 €</strong> (<del>14,71 €</del>), oppure 5 GB in tutto per 🔄 <strong>3,87 €</strong> (<del>3,75 €</del>) (prezzi del sito riletti il 02/12; il titolo della pagina ora dice "500 MB/giorno - 50 GB totali", ma i pacchetti sono gli stessi). Venditore terzo (globalesimstore.com), voto 4,4/5 su ~1.200 recensioni; reti Orange, Etisalat e Vodafone; hotspot ammesso.</li>
+<li><strong>Il marchio più noto: Nomad</strong>, illimitato 5 giorni a 🔄 <strong>19,19 €</strong> (<del>18,81 €</del>; 7 giorni 24,67 €, riletti il 02/12), senza limite di velocità dichiarato; reti Orange e Vodafone.</li>
+<li>Per 5 giorni di uso normale vanno bene entrambi: Trip.com costa meno, Nomad è un fornitore specializzato più conosciuto.</li>
+<li>Si compra e si installa in Italia e parte da sola alla prima connessione in Egitto: funziona subito all'atterraggio delle 19:55 del 4/12 (utile per chiamare il transfer o l'alloggio), senza code né passaporto. Attivandola la sera del 4/12, un piano da 5 giorni copre fino alla sera del 9/12, oltre il volo delle 04:40.</li>
+<li>La <strong>SIM locale</strong> in aeroporto è la più economica, ma richiede coda e registrazione del passaporto alle 20 di sera dopo il volo. Ha senso solo per chi vuole un numero egiziano.</li>
+<li>Non serve che tutti abbiano dati: chi ha la eSIM può condividere la connessione (hotspot).</li>
+</ul>
+<h2>eSIM per l'Egitto — prezzi a confronto</h2>
+<ul>
+<li><a href="https://it.trip.com/things-to-do/detail/89050997/">Trip.com</a><ul>
+<li>Illimitato 5 giorni: <strong>15,19 €</strong> (100 GB/giorno a 10 Mbps; 02/12)</li>
+<li>Illimitato 7 giorni: non letto</li>
+<li>5 GB (30 giorni): <strong>3,87 €</strong> (5 giorni; 02/12)</li>
+<li>10 GB (30 giorni): <strong>6,61 €</strong> (5 giorni; 05/11)</li>
+<li>Rete: Orange, Etisalat, Vodafone</li>
+</ul>
+</li>
+<li><a href="https://www.nomadesim.com/it/egypt-eSIM">Nomad</a><ul>
+<li>Illimitato 5 giorni: <strong>19,19 €</strong> (02/12)</li>
+<li>Illimitato 7 giorni: <strong>24,67 €</strong> (02/12)</li>
+<li>5 GB (30 giorni): 16,44 € (02/12)</li>
+<li>10 GB (30 giorni): 25,58 € (02/12)</li>
+<li>Rete: Orange + Vodafone</li>
+</ul>
+</li>
+<li><a href="https://saily.com/it/esim-egypt/">Saily</a><ul>
+<li>Illimitato 5 giorni: — (solo 15 giorni: 43,49 €)</li>
+<li>Illimitato 7 giorni: —</li>
+<li>5 GB (30 giorni): 17,99 €</li>
+<li>10 GB (30 giorni): 30,49 €</li>
+<li>Rete: Vodafone</li>
+</ul>
+</li>
+<li><a href="https://www.airalo.com/egypt-esim">Airalo</a><ul>
+<li>Illimitato 5 giorni: 26,50 €</li>
+<li>Illimitato 7 giorni: 29,50 €</li>
+<li>5 GB (30 giorni): non letto (da 5,50 €)</li>
+<li>10 GB (30 giorni): non letto</li>
+<li>Rete: Vodafone</li>
+</ul>
+</li>
+<li><a href="https://esim.holafly.com/it/esim-egitto/">Holafly</a><ul>
+<li>Illimitato 5 giorni: non verificato</li>
+<li>Illimitato 7 giorni: ~$36,50 (siti di confronto)</li>
+<li>5 GB (30 giorni): solo illimitato</li>
+<li>10 GB (30 giorni): solo illimitato</li>
+<li>Rete: —</li>
+</ul>
+</li>
+<li><a href="https://www.ubigi.com">Ubigi</a><ul>
+<li>Illimitato 5 giorni: non verificato</li>
+<li>Illimitato 7 giorni: ~$26-29 (siti di confronto)</li>
+<li>5 GB (30 giorni): non verificato</li>
+<li>10 GB (30 giorni): non verificato</li>
+<li>Rete: —</li>
+</ul>
+</li>
+</ul>
+<p>Trip.com, pacchetti da 5 giorni letti sul sito il 05/11/2026: 3 GB in tutto <strong>2,31 €</strong>, 5 GB 3,75 €, 10 GB 6,61 €, 1 GB al giorno 3,85 € (<del>3,87 €</del>), 100 GB al giorno a 10 Mbps 14,71 €; "1 GB in tutto" non c'è per 5 giorni. Nell'app, screenshot dell'utente del 05/11: <strong>da 5,25 €</strong> (5,53 € con il 5% di sconto, offerta a tempo), opzione scelta non visibile; sul sito nessun pacchetto da 5 giorni costa 5,25 €. Trip.com: un giorno dura 24 ore dall'attivazione; la eSIM va usata entro 90 giorni dalla prenotazione; per l'hotspot impostare l'APN <code>plus</code>. Altri tagli: Nomad 1 GB / 7 giorni 5,37 €, 3 GB 10,75 €, 20 GB 33,14 €; Saily 1 GB / 7 giorni 7,99 €, 3 GB 13,49 €, 20 GB 38,49 €. Airalo indica un limite di 3 GB al giorno a velocità piena sugli illimitati (fonte: siti di confronto, non verificato).</p>
+<p>Quanto serve: con guida e auto il 5 e il 7, uso normale (mappe, WhatsApp, foto) ≈ 0,5-1 GB al giorno.</p>
+<p>Attivazione: Nomad va attivata entro 60 giorni dall'acquisto, Saily entro 180 giorni; altrimenti partono da sole.</p>
+<h2>Vodafone Italia in Egitto</h2>
+<ul>
+<li>L'Egitto è fuori UE: i giga in roaming delle offerte Vodafone non valgono lì.</li>
+<li>Secondo fonti non ufficiali il traffico dati a consumo costa circa <strong>0,50 € al MB</strong>. ⚠️ Non verificato: la pagina ufficiale non si è caricata (né il 01/11 né il 02/12).</li>
+<li><strong>Pacchetti generici "resto del mondo"</strong> (segnalati da Maurizio il 02/12; trovati solo su pagine Vodafone datate, prezzi da riverificare): <strong>Travel Mondo</strong>, Egitto in Zona 1, 1 GB per 10 giorni a 29,99 € (pagina di circa cinque anni fa); <strong>Smart Passport+ / Internet Passport+</strong>, Egitto tra i Paesi inclusi, fino a 500 MB al giorno solo nei giorni d'uso. Alcune offerte Infinito includono 1–5 GB extra UE (sito di settore). Anche ai prezzi vecchi costano più di una eSIM. Controllare nell'app <strong>My Vodafone</strong> (sezione Estero) o al <strong>190</strong>.</li>
+<li>In ogni caso: all'arrivo <strong>spegnere il roaming dati della SIM Vodafone</strong> e usare la eSIM per i dati; la SIM italiana resta attiva per chiamate e SMS (a pagamento in roaming).</li>
+<li>SIM fisiche egiziane spedite a casa: non ne ho trovate in vendita per l'Italia. Chi ha un telefono senza eSIM compra la SIM ai banchi dell'aeroporto del Cairo.</li>
+</ul>
+<h2>SIM locale in aeroporto</h2>
+<ul>
+<li>Banchi <strong>Vodafone, Orange, e&amp;, WE</strong> negli arrivi del Cairo.</li>
+<li>~20 GB per <strong>EGP 200-500</strong> (≈ €3,50-8,50), stime non ufficiali; in aeroporto costa un po' più che in città.</li>
+<li>Serve il <strong>passaporto</strong>, registrazione sul posto. Si ottiene un numero egiziano.</li>
+<li>Orange va bene in città; Vodafone copre meglio le zone isolate.</li>
+</ul>
+<h2>Tassa sui telefoni stranieri: non riguarda noi</h2>
+<p>Dal 21/01/2026 l'Egitto tassa i telefoni portati dall'estero, ma i <strong>turisti hanno 90 giorni di esenzione</strong> dall'arrivo, e chi usa una SIM o eSIM straniera non paga nulla (<a href="https://www.tra.gov.eg/en/end-of-exceptional-exemption-on-imported-mobile-phones-carried-by-passenger-following-success-of-local-manufacturing-at-competitive-prices-effective-1200-noon-wednesday-january-21-2026/">comunicato NTRA</a>). Per 5 giorni non c'è niente da fare.</p>
+<h2>Prima di comprare</h2>
+<ol>
+<li><strong>Il telefono supporta la eSIM?</strong> iPhone: Impostazioni → Cellulare → "Aggiungi eSIM". Android: digitare <code>*#06#</code>; se compare un codice <strong>EID</strong>, la supporta. Il telefono deve anche essere <strong>sbloccato</strong> (non vincolato a un operatore).</li>
+<li><strong>L'operatore italiano ha un pacchetto per l'Egitto?</strong> Da controllare: senza pacchetto il roaming fuori UE è molto caro. Conviene comunque <strong>spegnere il roaming dati della SIM italiana</strong> all'arrivo.</li>
+<li><strong>Installare in Italia</strong> (serve il Wi-Fi per scaricarla), <strong>attivare all'atterraggio</strong>: molti pacchetti partono dalla prima connessione, altri dall'installazione — leggere le condizioni. In Egitto: attivare la linea eSIM, sceglierla per i "Dati cellulare" e accendere il "Roaming dati" (sulla eSIM, non sulla SIM italiana).</li>
+</ol>
+<h2>Fonti</h2>
+<ul>
+<li><a href="https://myroami.com/it/roaming/roaming-vodafone/">myroami — Roaming Vodafone 2026</a></li>
+<li><a href="https://myroami.com/it/roaming/roaming-egitto/">myroami — Roaming in Egitto</a></li>
+<li><a href="https://gizmodo.com/best-esim-provider/egypt">Gizmodo — Best eSIM for Egypt 2026</a></li>
+<li><a href="https://www.traveltomtom.net/destinations/africa/egypt/best-esim-cards-for-egypt">Traveltomtom — Best eSIM for Egypt</a></li>
+<li><a href="https://www.nomadwise.io/blog/best-esims-egypt">Nomadwise — Best eSIMs Egypt</a></li>
+<li><a href="https://truescho.com/en/blog/best-esim-egypt-2026">Truescho — Best eSIM Egypt 2026</a></li>
+<li><a href="https://properlygood.substack.com/p/staying-connected-in-egypt-sim-esim">Properly Good — Egypt SIM, eSIM and phone rules 2026</a></li>
+<li><a href="https://thisis-egypt.com/guides/egypt-sim-card-esim">This is Egypt — SIM &amp; eSIM guide</a></li>
+<li><a href="https://myvfapp-aem.vodafone.it/content/dam/myvf/mva10/cce-pdf/TravelMondo.pdf">Vodafone — Travel Mondo, sintesi contrattuale</a></li>
+<li><a href="https://www.vodafone.it/portal/Privati/Tariffe-e-Prodotti/Tariffe/Estero/Vodafone-Smart-Passport-16962">Vodafone — Smart Passport</a></li>
+<li><a href="https://www.tra.gov.eg/en/end-of-exceptional-exemption-on-imported-mobile-phones-carried-by-passenger-following-success-of-local-manufacturing-at-competitive-prices-effective-1200-noon-wednesday-january-21-2026/">NTRA — fine dell'esenzione sui telefoni importati (21/01/2026)</a></li>
+</ul>
+</section>
+<section id="nota-scalo-atene-artemida" data-view="nota-scalo-atene-artemida" data-title="Scalo ad Atene — ipotesi Artemida (venerdì 4 dicembre 2026)">
+<h1>Scalo ad Atene — ipotesi Artemida (venerdì 4 dicembre 2026)</h1>
+<p>Ipotesi, <strong>non ancora decisa</strong>. Raccolta il 05/11/2026.</p>
+<p>Tempi in auto <strong>verificati su Google Maps il 05/11/2026</strong> (traffico regolare); tutti gli altri tempi (sbarco, coda taxi, controlli) sono <strong>stime</strong>.</p>
+<h2>In breve</h2>
+<ul>
+<li>Scalo di <strong>4h25</strong> ad Atene Eleftherios Venizelos (<strong>ATH</strong>): atterraggio 13:35 (A3683 da Bologna Guglielmo Marconi (<strong>BLQ</strong>)), ripartenza <strong>18:00</strong> (A3934 per Cairo International (<strong>CAI</strong>)).</li>
+<li>Andata e ritorno con taxi e controlli si mangiano <strong>circa 2h50</strong>: ad Artemida restano <strong>circa 1h30</strong>.</li>
+<li>Artemida (Loutsa) è una cittadina sul mare a <strong>18 min / 10,7 km</strong> dall'aeroporto: porticciolo, lungomare, taverne di pesce. Buona per il <strong>pranzo</strong>.</li>
+<li>Nessun orario di chiusura: se il volo ritarda si accorcia la sosta, non salta tutto.</li>
+<li>Solo in taxi: con i mezzi pubblici servono 1h10-1h30 per tratta (metro + bus 304/305).</li>
+</ul>
+<h2>Tabella di marcia</h2>
+<ul>
+<li><strong>13:35</strong>: Atterraggio ad Atene (orario previsto)</li>
+<li><strong>13:50</strong>: Fuori dall'aereo (15 min)</li>
+<li><strong>14:00</strong>: Uscita arrivi (solo bagaglio a mano, volo Schengen: nessun controllo passaporti) (10 min)</li>
+<li><strong>14:10</strong>: Coda al taxi (10 min)</li>
+<li><strong>14:30</strong>: <strong>Arrivo ad Artemida</strong> (20 min in taxi)</li>
+<li><strong>16:05</strong>: <strong>Partenza da Artemida</strong> (taxi già prenotato) (<strong>~1h35 sul posto</strong>)</li>
+<li><strong>16:25</strong>: In aeroporto (20 min in taxi)</li>
+<li><strong>16:25-17:10</strong>: Controlli di sicurezza + passaporti (il Cairo è fuori Schengen) (~45 min)</li>
+<li><strong>~17:30</strong>: Imbarco</li>
+<li><strong>18:00</strong>: Decollo A3934</li>
+</ul>
+<h2>Condizioni</h2>
+<ul>
+<li>⚠️ <strong>Solo se A3683 atterra entro le 14:15.</strong> Ogni minuto di ritardo è un minuto in meno al mare; sotto i ~45 minuti sul posto non vale la pena.</li>
+<li>⚠️ <strong>Il taxi di ritorno è il punto debole</strong>: ad Artemida non c'è un posteggio taxi. Prenotarlo via app (FreeNow è diffusa ad Atene) o farlo chiamare dalla taverna <strong>entro le 15:45</strong>. Non contare di trovarlo per strada.</li>
+<li><strong>Carta d'imbarco del Cairo già sul telefono</strong>: fare il check-in online di entrambi i voli prima di partire da Bologna.</li>
+<li>Un taxi ogni 4 persone. Tutti e 7 sono sugli stessi voli (25/11): con tutti, 2 taxi.</li>
+</ul>
+<h2>Costi</h2>
+<ul>
+<li>Taxi a tassametro, <strong>circa 20-30 € a tratta per taxi</strong> (stima: le fonti dicono 14-22 €, non verificato). Andata + ritorno: ~50 € con un taxi, ~100 € con due.</li>
+<li>Più il pranzo.</li>
+</ul>
+<h2>Alternativa: Santuario di Artemide a Braurone (Vravrona)</h2>
+<p>Sito archeologico (stoà e resti del tempio di Artemide) con museo accanto, biglietto unico <strong>5 € intero / 3 € ridotto</strong> (2026).</p>
+<ul>
+<li><strong>23 min / 16,1 km</strong> dall'aeroporto (Google Maps, 05/11).</li>
+<li>Orario invernale (dal 1/11): <strong>08:30-15:30, chiuso il martedì, ultimo ingresso 20 min prima</strong>. Venerdì 4/12 è aperto. Una fonte locale dà 08:00-15:00: ⚠️ ricontrollare su <a href="https://www.hh.gr/en/?p=1849">hh.gr</a> a ridosso della partenza.</li>
+<li>Arrivando verso le 14:35, prima dell'ultimo ingresso (15:10) restano <strong>circa 40 minuti</strong>: 40 minuti di taxi per 40 minuti di visita. Tollera al massimo 10-15 minuti di ritardo del volo.</li>
+<li>Fare entrambi (Braurone e poi caffè ad Artemida) è possibile in teoria, ma sono tre taxi in due ore contro la chiusura delle 15:30: sconsigliato. Distanza tra i due non verificata.</li>
+</ul>
+<h2>Link</h2>
+<ul>
+<li>Artemida: <a href="https://www.google.com/maps/search/?api=1&amp;query=Artemida+port%2C+Artemida">Cerca su Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Athens+International+Airport&amp;destination=Artemida+port%2C+Artemida&amp;travelmode=driving">Indicazioni aeroporto → Artemida</a></li>
+<li>Braurone: <a href="https://www.google.com/maps/search/?api=1&amp;query=Archaeological+Site+of+Brauron%2C+Vravrona">Cerca su Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Athens+International+Airport&amp;destination=Archaeological+Site+of+Brauron%2C+Vravrona&amp;travelmode=driving">Indicazioni aeroporto → Braurone</a></li>
+<li>Monitora i voli: <a href="https://www.flightradar24.com/data/flights/a3683">A3683</a> · <a href="https://www.flightradar24.com/data/flights/a3934">A3934</a></li>
+</ul>
+<h2>Fonti</h2>
+<ul>
+<li>Google Maps, tempi in auto e con i mezzi pubblici, letti il 05/11/2026.</li>
+<li>Artemida: <a href="https://grandpl.com/en/greece/article/best-beaches-in-athens-artemida-loutsa-guide---distance-from-airport--prices/">Grandpl – guida Artemida/Loutsa</a> · <a href="https://grandpl.com/en/greece/article/where-to-stay-near-athens-airport-why-artemida-loutsa-is-a-smart-choice-for-layovers-and-early-ferries/">Grandpl – Artemida per gli scali</a> · <a href="https://www.beachatlas.com/artemida">Beach Atlas</a></li>
+<li>Braurone: <a href="https://www.davestravelpages.com/vravrona-archaeological-site-athens-greece/">Dave's Travel Pages</a> · <a href="https://athensattica.com/things-to-see/museums/archaeological-museum-vravrona">Athens Attica</a> · <a href="https://www.hh.gr/en/?p=1849">Hellenic Heritage</a></li>
+<li>Taxi: <a href="https://www.discovergreece.com/travel-ideas/best-of/8-top-things-do-near-athens-airport">Discover Greece</a> · <a href="https://jamtransfer.com/taxi-transfers-from-athens+airport-to-vravrona">JamTransfer</a> · <a href="https://blog.sinaitaxi.com/?p=6911">Sinai Taxi</a></li>
+</ul>
+</section>
+</main>
+<script>
+var TRIP_DAYS = {"2026-12-04": "giorno-04ven", "2026-12-05": "giorno-05sab", "2026-12-06": "giorno-06dom", "2026-12-07": "giorno-07lun", "2026-12-08": "giorno-08mar", "2026-12-09": "giorno-09mer"};
+// Senza JavaScript (anteprima di WhatsApp su iPhone) si vedono tutte le sezioni in fila e i link #… scorrono alla sezione grazie agli id.
+// Una sezione alla volta: l'hash è il nome della sezione (#luogo-gem) o un'ancora al suo interno (#sab05).
+(function () {
+  var views = document.querySelectorAll("section[data-view]");
+  function show() {
+    var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var h = decodeURIComponent(location.hash.slice(1)) || TRIP_DAYS[today] || "indice";
+    var view = document.querySelector('section[data-view="' + h + '"]');
+    var target = view ? null : document.getElementById(h);
+    if (!view) view = target ? target.closest("section[data-view]") : views[0];
+    views.forEach(function (v) { v.hidden = v !== view; });
+    document.title = view.getAttribute("data-title");
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
